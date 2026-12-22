@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Lentes Intraoculares em Itabuna: tipos, vantagens e como escolher | Dr. Bernardo Almeida</title>
+<meta name="description" content="Guia didático para pacientes de catarata em Itabuna/BA: lente monofocal, monofocal plus, tórica, EDOF e trifocal — como cada uma tende a enxergar de longe, no intermediário e de perto, vantagens, desvantagens, halos, glare e starbursts.">
+<link rel="canonical" href="https://www.drbernardoalmeida.com.br/lentes-intraoculares/">
+<meta property="og:title" content="Lentes intraoculares: qual é a melhor para você?">
+<meta property="og:description" content="Monofocal, monofocal plus, tórica, EDOF ou trifocal? Compare longe, intermediário, perto, óculos e fenômenos luminosos à noite em linguagem simples.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.drbernardoalmeida.com.br/lentes-intraoculares/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#07233f; --navy2:#0a3157; --cyan:#0bb5d6; --cyan-soft:#e2f5fb;
+  --bg:#f3f7fb; --surface:#ffffff; --ink:#132a40; --muted:#4d657c;
+  --line:#d8e5ef; --good:#0d7a55; --good-bg:#e7f5ee; --warn:#9a5b00; --warn-bg:#fdf1dd;
+  --shadow:0 10px 30px rgba(7,35,63,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#041627; --navy2:#082a4a; --cyan:#2fd0f2; --cyan-soft:#0a3049;
+    --bg:#061a2e; --surface:#0a2743; --ink:#eaf4fb; --muted:#a9c2d6;
+    --line:#1c425f; --good:#4ade9e; --good-bg:#0a3325; --warn:#f5c169; --warn-bg:#3a2a08;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:18px;line-height:1.62;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.16;margin:0;color:var(--ink)}
+p{margin:0}
+a{color:var(--cyan)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer;min-height:44px}
+
+/* top bar */
+.topbar{background:var(--navy);color:#dceefb}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-family:"Sora",sans-serif;font-weight:700;font-size:1rem;line-height:1.25}
+.brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:400;font-size:.8rem;color:#a9cde6}
+.backlink{color:#bfe9f7;text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 4px;white-space:nowrap}
+.backlink:hover{text-decoration:underline}
+
+/* hero */
+.hero{background:linear-gradient(150deg,var(--navy) 0%,var(--navy2) 62%,#0a4a6e 100%);color:#eaf4fb;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;padding-top:52px;padding-bottom:56px}
+.hero h1{color:#fff;font-size:clamp(2rem,5.2vw,3.3rem);font-weight:800;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--cyan)}
+.hero .lead{margin-top:18px;font-size:1.13rem;color:#cfe5f4;max-width:34em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 24px;min-height:50px;font-size:1rem}
+.btn-wa{background:#1faa59;color:#fff}
+.btn-wa:hover{background:#178a48}
+.btn-ghost{border:2px solid rgba(255,255,255,.45);color:#fff}
+.btn-ghost:hover{border-color:#fff}
+.hero-note{margin-top:16px;font-size:.9rem;color:#9dc3dd}
+.eye-fig{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:20px}
+.eye-fig svg{width:100%;height:auto;display:block}
+.eye-fig figcaption{font-size:.9rem;color:#bcd9ec;margin-top:12px;text-align:center}
+
+section{padding:56px 0 8px}
+.sec-head{max-width:46em;margin-bottom:28px}
+.sec-head h2{font-size:clamp(1.55rem,3.6vw,2.15rem);font-weight:800}
+.sec-head p{color:var(--muted);margin-top:10px}
+
+/* what is */
+.what-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.what-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.what-card .num{font-family:"Sora",sans-serif;font-weight:800;color:var(--cyan);font-size:1.5rem}
+.what-card h3{font-size:1.08rem;margin:8px 0 6px}
+.what-card p{color:var(--muted);font-size:.98rem}
+
+/* simulator */
+.sim{background:var(--navy);border-radius:26px;padding:30px;color:#eaf4fb}
+.sim h2{color:#fff}
+.sim .sec-head p{color:#bcd9ec}
+.sim-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.sim-tab{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);color:#eaf4fb;border-radius:999px;padding:10px 20px;font-weight:700}
+.sim-tab[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:#04263b}
+.sim-scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.scene{background:#fff;color:#17344d;border-radius:16px;overflow:hidden}
+.scene .view{height:168px;padding:16px;position:relative;overflow:hidden}
+.scene .view-inner{transition:filter .45s ease;height:100%}
+.scene footer{padding:12px 16px;border-top:1px solid #e2ecf3;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.scene footer strong{font-family:"Sora",sans-serif;font-size:.98rem}
+.scene .verdict{font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.v-good{background:var(--good-bg);color:var(--good)}
+.v-mid{background:var(--warn-bg);color:var(--warn)}
+.v-bad{background:#fde8e8;color:#a02c2c}
+@media (prefers-color-scheme: dark){.v-bad{background:#3d1414;color:#f2a3a3}}
+/* scene art */
+.distance-scene{border-radius:10px;height:100%;overflow:hidden;background:#bfe6f7}
+.distance-scene svg{width:100%;height:100%;display:block}
+.screen{background:#eef4fa;border:2px solid #c6d8e8;border-radius:10px;height:100%;padding:12px}
+.screen .bar{display:flex;gap:5px;margin-bottom:10px}
+.screen .bar i{width:10px;height:10px;border-radius:50%;background:#c3d5e5}
+.screen h4{margin:0 0 6px;font-family:"Sora",sans-serif;font-size:1.02rem}
+.screen p{font-size:.86rem;color:#3c5a73;line-height:1.5}
+.book{background:#fffdf4;border:2px solid #eadfc2;border-radius:10px;height:100%;padding:12px 14px;font-family:Georgia,serif}
+.book h4{margin:0 0 6px;font-size:1rem}
+.book p{font-size:.82rem;line-height:1.55;color:#4a4230}
+.night{background:radial-gradient(circle at 30% 42%,#fff8d6 0 14px,rgba(255,240,170,.55) 26px,transparent 70px),radial-gradient(circle at 72% 36%,#fff8d6 0 11px,rgba(255,240,170,.5) 22px,transparent 60px),linear-gradient(#0a1c33,#122c4c);border-radius:10px;height:100%;position:relative}
+.night .halo{position:absolute;border:3px solid rgba(255,236,160,.85);border-radius:50%;transition:opacity .45s ease,transform .45s ease}
+.night .h1{width:92px;height:92px;left:calc(30% - 46px);top:calc(42% - 46px)}
+.night .h2{width:74px;height:74px;left:calc(72% - 37px);top:calc(36% - 37px)}
+.night .road{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,#060f1c)}
+.night .road::after{content:"";position:absolute;left:50%;bottom:0;width:6px;height:100%;background:repeating-linear-gradient(#f7e08a 0 14px,transparent 14px 28px);transform:translateX(-50%) skewX(-14deg)}
+.sim-caption{margin-top:18px;color:#bcd9ec;font-size:.95rem;max-width:52em}
+.sim-caption strong{color:#fff}
+
+/* lens cards */
+.lens-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.lens{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow);transition:border-color .3s ease,box-shadow .3s ease}
+.lens.highlight{border-color:var(--cyan);box-shadow:0 0 0 4px var(--cyan-soft),var(--shadow)}
+.lens .tag{display:inline-block;background:var(--cyan-soft);color:var(--navy2);font-weight:700;font-size:.82rem;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+@media (prefers-color-scheme: dark){.lens .tag{color:var(--cyan)}}
+.lens h3{font-size:1.45rem;font-weight:800}
+.lens .how{color:var(--muted);margin-top:8px}
+.focal{margin:18px 0 6px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.focal svg{width:100%;height:auto;display:block}
+.focal figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:4px}
+.focus-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.focus-chip{flex:1;min-width:92px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 7px;font-size:.84rem;font-weight:600;color:var(--muted)}
+.focus-chip b{display:block;font-family:"Sora",sans-serif;font-size:.88rem;line-height:1.3;color:var(--navy2);margin-bottom:3px}
+@media (prefers-color-scheme: dark){.focus-chip b{color:var(--cyan)}}
+.focus-chip.off b{color:var(--muted)}
+.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.pros-cons h4{margin:0 0 8px;font-family:"Sora",sans-serif;font-size:.95rem}
+.pros h4{color:var(--good)} .cons h4{color:var(--warn)}
+.pros-cons ul{margin:0;padding:0;list-style:none;font-size:.95rem}
+.pros-cons li{padding-left:24px;position:relative;margin-bottom:8px;color:var(--ink)}
+.pros li::before{content:"✓";position:absolute;left:0;color:var(--good);font-weight:800}
+.cons li::before{content:"!";position:absolute;left:2px;color:var(--warn);font-weight:800}
+.lens .forwhom{margin-top:16px;background:var(--cyan-soft);border-radius:12px;padding:13px 16px;font-size:.96rem}
+.lens.wide{grid-column:1/-1}
+
+/* luminous phenomena */
+.dys-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dys-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.dys-card h3{font-size:1.08rem;margin:14px 0 7px}
+.dys-card p{color:var(--muted);font-size:.97rem}
+.dys-visual{height:126px;border-radius:14px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 50%,#203f5f 0,#0a1c33 68%)}
+.dys-visual::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;border-radius:50%;background:#fff8d6;box-shadow:0 0 22px 8px rgba(255,240,170,.75);transform:translate(-50%,-50%)}
+.dys-halo::before{content:"";position:absolute;left:50%;top:50%;width:82px;height:82px;border:5px solid rgba(255,236,160,.88);border-radius:50%;transform:translate(-50%,-50%)}
+.dys-glare::before{content:"";position:absolute;inset:-22%;background:radial-gradient(circle at 50% 50%,rgba(255,248,214,.96) 0,rgba(255,240,170,.58) 24%,rgba(255,240,170,.12) 52%,transparent 72%);filter:blur(5px)}
+.dys-starburst::before{content:"";position:absolute;left:50%;top:50%;width:150px;height:150px;border-radius:50%;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,240,170,.92) 0 2deg,transparent 2deg 18deg);-webkit-mask-image:radial-gradient(circle,#000 0 8%,rgba(0,0,0,.82) 34%,transparent 70%);mask-image:radial-gradient(circle,#000 0 8%,rgba(0,0,0,.82) 34%,transparent 70%)}
+.dys-note{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.dys-note h3{font-size:1.12rem;margin-bottom:10px}
+.dys-note ul{margin:0;padding-left:22px;color:var(--muted)}
+.dys-note li{margin-bottom:9px}
+.dys-note strong{color:var(--ink)}
+
+/* comparison */
+.compare{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.compare table{width:100%;border-collapse:collapse;font-size:.94rem}
+.compare th,.compare td{padding:14px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.compare thead th{background:var(--navy);color:#fff;font-family:"Sora",sans-serif;font-size:.96rem}
+.compare tbody th{font-family:"Sora",sans-serif;font-size:.92rem;color:var(--muted);width:16%}
+.compare tr:last-child td,.compare tr:last-child th{border-bottom:none}
+.compare small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
+.table-note{color:var(--muted);font-size:.94rem;margin-top:14px;max-width:58em}
+.adaptation{margin-top:22px;background:var(--cyan-soft);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.adaptation h3{font-size:1.12rem;margin-bottom:14px}
+.adaptation ol{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.adaptation li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.adaptation b{font-family:"Sora",sans-serif;display:block;margin-bottom:5px}
+.adaptation li span{color:var(--muted);font-size:.94rem}
+.adaptation>p{color:var(--muted);font-size:.94rem;margin-top:14px}
+
+/* qual pra mim */
+.profile-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.chip{background:var(--surface);border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:11px 20px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.profile-result{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--cyan);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow)}
+.profile-result h3{font-size:1.15rem;margin-bottom:8px}
+.profile-result p{color:var(--muted)}
+.profile-result p+p{margin-top:10px}
+.health-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.health-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.health-card h3{font-size:1.05rem;margin-bottom:8px}
+.health-card p{color:var(--muted);font-size:.97rem}
+
+/* faq */
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 22px;margin-bottom:12px}
+.faq summary{font-family:"Sora",sans-serif;font-weight:700;font-size:1.05rem;padding:16px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--cyan);font-size:1.5rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);padding-bottom:18px;max-width:52em}
+
+/* disclaimer + cta */
+.disclaimer{background:var(--warn-bg);border:1px solid var(--warn);border-radius:18px;padding:24px 26px;margin-top:8px}
+.disclaimer h2{font-size:1.25rem;color:var(--warn);margin-bottom:8px}
+.disclaimer p{max-width:56em}
+.cta{background:linear-gradient(150deg,var(--navy),var(--navy2));border-radius:26px;padding:38px 34px;color:#eaf4fb;text-align:center;margin:44px 0 56px}
+.cta h2{color:#fff;font-size:clamp(1.5rem,3.4vw,2rem)}
+.cta p{color:#bcd9ec;margin:12px auto 24px;max-width:38em}
+footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.92rem}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer.site a{font-weight:600;text-decoration:none;padding:6px 0;display:inline-block}
+footer.site a:hover{text-decoration:underline}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:38px;padding-bottom:42px}
+  .what-grid,.health-grid,.dys-grid,.adaptation ol{grid-template-columns:1fr}
+  .lens-grid{grid-template-columns:1fr}
+  .sim{padding:22px 18px}
+  .sim-scenes{grid-template-columns:1fr}
+  .scene .view{height:150px}
+  section{padding-top:42px}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .pros-cons{grid-template-columns:1fr}
+  .compare table,.compare thead,.compare tbody,.compare tr,.compare th,.compare td{display:block;width:100%}
+  .compare thead{display:none}
+  .compare tbody th{width:100%;background:var(--cyan-soft);color:var(--ink);padding:12px 16px}
+  .compare td{padding:10px 16px;border-bottom:none}
+  .compare td::before{content:attr(data-lens);display:block;font-family:"Sora",sans-serif;font-weight:700;font-size:.88rem;color:var(--navy2)}
+  @media (prefers-color-scheme: dark){.compare td::before{color:var(--cyan)}}
+  .compare tr{border-bottom:2px solid var(--line);padding-bottom:8px}
+  .brand small{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://www.drbernardoalmeida.com.br/" aria-label="Dr. Bernardo Almeida — página inicial">
+      <svg width="42" height="26" viewBox="0 0 84 52" role="img" aria-label="Símbolo do olho">
+        <path d="M4 26 Q42 -8 80 26 Q42 60 4 26 Z" fill="none" stroke="#2fd0f2" stroke-width="5"/>
+        <circle cx="42" cy="26" r="12" fill="#2fd0f2"/>
+        <circle cx="42" cy="26" r="5" fill="#07233f"/>
+      </svg>
+      <span>Dr. Bernardo Almeida<small>Oftalmologia clínica e cirúrgica · Itabuna/BA</small></span>
+    </a>
+    <a class="backlink" href="https://www.drbernardoalmeida.com.br/">← Voltar ao site</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Lentes intraoculares: <em>qual é a melhor para você?</em></h1>
+      <p class="lead">Na cirurgia de catarata, o cristalino opaco é substituído por uma lente artificial definitiva. É essa escolha que influencia como você tende a enxergar de longe, na distância intermediária e de perto — e o quanto ainda pode depender dos óculos. Este guia explica monofocal, monofocal plus, tórica, EDOF e trifocal, sem juridiquês.</p>
+      <div class="hero-cta">
+        <a class="btn btn-ghost" href="#simulador">Ver como cada lente enxerga ↓</a>
+        <a class="btn btn-wa" href="https://wa.me/5573920030827" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>
+      </div>
+      <p class="hero-note">Leitura de cerca de 7 minutos · linguagem simples, feita para pacientes e familiares</p>
+    </div>
+    <figure class="eye-fig" style="margin:0">
+      <svg viewBox="0 0 420 300" role="img" aria-label="Ilustração do olho em corte mostrando a córnea, a lente intraocular no lugar do cristalino e a retina">
+        <defs>
+          <radialGradient id="iris" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#2fd0f2"/><stop offset="70%" stop-color="#0a6ea8"/><stop offset="100%" stop-color="#073d63"/>
+          </radialGradient>
+        </defs>
+        <!-- eyeball -->
+        <circle cx="235" cy="150" r="128" fill="#0d3a5f" stroke="#7fc6e8" stroke-width="3"/>
+        <path d="M318 52 A128 128 0 0 1 318 248" fill="none" stroke="#f2b8c6" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+        <!-- light rays -->
+        <g stroke="#ffd94d" stroke-width="3" stroke-linecap="round" opacity=".9">
+          <line x1="8" y1="92" x2="150" y2="132"/>
+          <line x1="8" y1="150" x2="150" y2="150"/>
+          <line x1="8" y1="208" x2="150" y2="168"/>
+          <line x1="150" y1="132" x2="352" y2="150"/>
+          <line x1="150" y1="150" x2="352" y2="150"/>
+          <line x1="150" y1="168" x2="352" y2="150"/>
+        </g>
+        <!-- cornea -->
+        <path d="M118 88 Q92 150 118 212" fill="none" stroke="#bfe9f7" stroke-width="7" stroke-linecap="round"/>
+        <!-- iris -->
+        <rect x="128" y="86" width="12" height="46" rx="6" fill="url(#iris)"/>
+        <rect x="128" y="168" width="12" height="46" rx="6" fill="url(#iris)"/>
+        <!-- IOL -->
+        <ellipse cx="158" cy="150" rx="13" ry="44" fill="#2fd0f2" opacity=".95"/>
+        <path d="M158 106 Q176 92 186 78 M158 194 Q176 208 186 222" fill="none" stroke="#2fd0f2" stroke-width="4" stroke-linecap="round"/>
+        <!-- retina point -->
+        <circle cx="352" cy="150" r="7" fill="#ffd94d"/>
+        <!-- labels -->
+        <g font-family="Public Sans,sans-serif" font-size="15" fill="#dceefb">
+          <text x="52" y="66">Córnea</text>
+          <text x="120" y="262">Lente intraocular</text>
+          <text x="282" y="104">Retina</text>
+        </g>
+        <g stroke="#7fc6e8" stroke-width="1.6">
+          <line x1="92" y1="72" x2="104" y2="104"/>
+          <line x1="168" y1="244" x2="160" y2="200"/>
+          <line x1="340" y1="122" x2="350" y2="140"/>
+        </g>
+      </svg>
+      <figcaption>A luz atravessa a córnea e a lente intraocular, que focaliza a imagem na retina — como a lente de uma câmera.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section aria-labelledby="oque">
+    <div class="sec-head">
+      <h2 id="oque">O que é a lente intraocular — e por que a escolha importa</h2>
+      <p>Dentro do olho existe uma lente natural chamada <strong>cristalino</strong>. Com o tempo ela fica opaca: é a catarata, que embaça a visão como um vidro fosco. Na cirurgia, esse cristalino é retirado e, no mesmo lugar, é implantada uma lente artificial transparente, com modelo e grau calculados para o seu olho. Ela é planejada para permanecer no olho por toda a vida — por isso vale entender as opções antes de decidir.</p>
+    </div>
+    <div class="what-grid">
+      <div class="what-card">
+        <div class="num">1</div>
+        <h3>Ela define o foco</h3>
+        <p>Cada tipo de lente focaliza de um jeito: principalmente de longe, com um ganho intermediário, com foco estendido ou em várias distâncias. Isso muda sua dependência dos óculos no dia a dia.</p>
+      </div>
+      <div class="what-card">
+        <div class="num">2</div>
+        <h3>Ela pode corrigir o grau</h3>
+        <p>Além de substituir o cristalino, a lente é calculada para corrigir miopia ou hipermetropia — e, nas versões tóricas, também o astigmatismo.</p>
+      </div>
+      <div class="what-card">
+        <div class="num">3</div>
+        <h3>Não existe “a melhor” para todos</h3>
+        <p>A lente ideal depende do seu estilo de vida, dos seus exames e da saúde da sua córnea e retina. A mais cara nem sempre é a mais indicada para o seu olho.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="simulador" aria-labelledby="sim-titulo">
+    <div class="sim">
+      <div class="sec-head">
+        <h2 id="sim-titulo">Veja como cada lente enxerga</h2>
+        <p>Toque em um tipo de lente e compare longe, intermediário e perto — e como as luzes à noite podem aparecer. É uma ilustração simplificada das tendências de cada tecnologia, não uma previsão do resultado de uma pessoa específica.</p>
+      </div>
+      <div class="sim-tabs" role="group" aria-label="Escolher tipo de lente para simular">
+        <button type="button" class="sim-tab" data-lens="monofocal" aria-pressed="true">Monofocal</button>
+        <button type="button" class="sim-tab" data-lens="plus" aria-pressed="false">Monofocal Plus</button>
+        <button type="button" class="sim-tab" data-lens="torica" aria-pressed="false">Monofocal tórica</button>
+        <button type="button" class="sim-tab" data-lens="edof" aria-pressed="false">EDOF (foco estendido)</button>
+        <button type="button" class="sim-tab" data-lens="trifocal" aria-pressed="false">Trifocal</button>
+      </div>
+      <div class="sim-scenes">
+        <div class="scene">
+          <div class="view"><div class="view-inner" id="view-longe">
+            <div class="distance-scene" role="img" aria-label="Paisagem distante com montanhas, árvores, uma casa e uma estrada, usada para simular a visão de longe">
+              <svg viewBox="0 0 360 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="360" height="180" fill="#bfe6f7"/>
+                <circle cx="306" cy="34" r="20" fill="#ffd94d"/>
+                <path d="M0 112 L78 48 L132 96 L190 38 L258 100 L360 52 L360 180 L0 180 Z" fill="#6fa8c9"/>
+                <path d="M0 132 Q92 104 180 126 T360 120 L360 180 L0 180 Z" fill="#77b56f"/>
+                <path d="M154 180 L184 128 L204 128 L246 180 Z" fill="#5b6b78"/>
+                <path d="M191 180 L194 132" stroke="#fff3b0" stroke-width="4" stroke-dasharray="10 9"/>
+                <g>
+                  <rect x="58" y="112" width="54" height="38" rx="3" fill="#fff7e6"/>
+                  <path d="M50 114 L85 88 L120 114 Z" fill="#b85c48"/>
+                  <rect x="78" y="126" width="15" height="24" fill="#7a4a35"/>
+                  <rect x="62" y="120" width="12" height="12" fill="#8fd0ea"/>
+                  <rect x="98" y="120" width="12" height="12" fill="#8fd0ea"/>
+                </g>
+                <g fill="#2f7d4f">
+                  <circle cx="272" cy="104" r="24"/><circle cx="296" cy="116" r="18"/><circle cx="34" cy="126" r="17"/>
+                </g>
+                <g stroke="#6b4a35" stroke-width="6" stroke-linecap="round">
+                  <line x1="272" y1="122" x2="272" y2="150"/><line x1="34" y1="138" x2="34" y2="158"/>
+                </g>
+                <g fill="#ffffff" opacity=".92">
+                  <ellipse cx="66" cy="34" rx="34" ry="13"/><ellipse cx="94" cy="28" rx="25" ry="12"/>
+                  <ellipse cx="218" cy="28" rx="30" ry="11"/>
+                </g>
+              </svg>
+            </div>
+          </div></div>
+          <footer><strong>Longe</strong><span class="verdict" id="verdict-longe"></span></footer>
+        </div>
+        <div class="scene">
+          <div class="view"><div class="view-inner" id="view-comp">
+            <div class="screen">
+              <div class="bar"><i></i><i></i><i></i></div>
+              <h4>Receita do bolo de cenoura</h4>
+              <p>3 cenouras médias, 4 ovos, 1 xícara de óleo, 2 xícaras de açúcar e 2 e ½ de farinha de trigo…</p>
+            </div>
+          </div></div>
+          <footer><strong>Intermediário · computador</strong><span class="verdict" id="verdict-comp"></span></footer>
+        </div>
+        <div class="scene">
+          <div class="view"><div class="view-inner" id="view-perto">
+            <div class="book">
+              <h4>Capítulo um</h4>
+              <p>Era uma vez, numa cidadezinha à beira do rio Cachoeira, um menino que adorava ler histórias antes de dormir…</p>
+            </div>
+          </div></div>
+          <footer><strong>Perto · leitura</strong><span class="verdict" id="verdict-perto"></span></footer>
+        </div>
+        <div class="scene" style="grid-column:1/-1">
+          <div class="view" style="height:150px"><div class="night" role="img" aria-label="Ilustração de faróis à noite, com ou sem halos ao redor das luzes">
+            <div class="halo h1" id="halo1"></div>
+            <div class="halo h2" id="halo2"></div>
+            <div class="road"></div>
+          </div></div>
+          <footer><strong>Luzes à noite (dirigir)</strong><span class="verdict" id="verdict-noite"></span></footer>
+        </div>
+      </div>
+      <p class="sim-caption" id="sim-caption"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="tipos">
+    <div class="sec-head">
+      <h2 id="tipos">Os tipos de lente, um por um</h2>
+      <p>Os cartões resumem a <strong>tendência</strong> de cada tecnologia em três distâncias. Não são notas nem garantias: modelo da lente, grau final, tamanho da pupila, saúde do olho, iluminação e tamanho da letra podem mudar a experiência.</p>
+    </div>
+
+    <div class="lens-grid">
+      <article class="lens" id="lens-monofocal">
+        <span class="tag">A mais tradicional</span>
+        <h3>Monofocal</h3>
+        <p class="how">Tem <strong>um único foco principal</strong>, geralmente planejado para longe. É a lente usada há mais tempo e, por não dividir a luz entre vários focos, costuma preservar bem o contraste na distância escolhida.</p>
+        <figure class="focal" style="margin-left:0;margin-right:0">
+          <svg viewBox="0 0 320 92" role="img" aria-label="Diagrama: os raios de luz convergem para um único ponto de foco">
+            <ellipse cx="52" cy="46" rx="9" ry="32" fill="#0bb5d6"/>
+            <g stroke="#e8a13a" stroke-width="2.6" stroke-linecap="round">
+              <line x1="4" y1="16" x2="52" y2="30"/><line x1="4" y1="46" x2="52" y2="46"/><line x1="4" y1="76" x2="52" y2="62"/>
+              <line x1="52" y1="30" x2="262" y2="46"/><line x1="52" y1="46" x2="262" y2="46"/><line x1="52" y1="62" x2="262" y2="46"/>
+            </g>
+            <circle cx="262" cy="46" r="6" fill="#e8a13a"/>
+            <text x="262" y="78" text-anchor="middle" font-size="13" fill="currentColor" font-family="Public Sans,sans-serif">1 foco: longe</text>
+          </svg>
+          <figcaption>Um foco principal — a luz não é dividida entre várias distâncias.</figcaption>
+        </figure>
+        <div class="focus-row">
+          <div class="focus-chip"><b>Foco principal</b>Longe</div>
+          <div class="focus-chip off"><b>Óculos prováveis</b>Intermediário</div>
+          <div class="focus-chip off"><b>Óculos</b>Perto</div>
+        </div>
+        <div class="pros-cons">
+          <div class="pros"><h4>Vantagens</h4><ul>
+            <li>Visão de longe tendendo a ser nítida e com bom contraste</li>
+            <li>Menor tendência a fenômenos luminosos ligados à divisão da luz, embora halos e glare ainda possam ocorrer por outras causas</li>
+            <li>Pode ser uma alternativa interessante em determinadas comorbidades da retina, do nervo óptico ou da córnea, quando se busca uma imagem mais simples e previsível</li>
+            <li>Em geral, é a opção de menor custo</li>
+          </ul></div>
+          <div class="cons"><h4>Desvantagens</h4><ul>
+            <li>Óculos para ler e, frequentemente, para tarefas intermediárias</li>
+            <li>Não corrige astigmatismo na versão comum</li>
+            <li>Uma comorbidade pode limitar o potencial visual mesmo com a lente bem escolhida; por isso, a indicação depende do tipo e da gravidade do problema</li>
+          </ul></div>
+        </div>
+        <p class="forwhom"><strong>Costuma entrar na conversa para:</strong> quem aceita óculos de leitura, prioriza contraste e previsibilidade ou tem alguma condição ocular que exige cautela com tecnologias que dividem a luz — sempre após avaliação individual.</p>
+      </article>
+
+      <article class="lens" id="lens-plus">
+        <span class="tag">Monofocal aprimorada</span>
+        <h3>Monofocal Plus</h3>
+        <p class="how">Também chamada de <strong>monofocal aprimorada</strong> (<em>enhanced monofocal</em>), ela mantém um foco principal para longe, mas o desenho óptico aumenta um pouco a <strong>profundidade de foco em direção ao intermediário</strong>. Exemplos dessa categoria são a <strong>TECNIS Eyhance</strong> e a <strong>Clareon Monofocal Plus</strong>. Não é uma EDOF nem uma trifocal: o ganho intermediário tende a ser mais modesto.</p>
+        <figure class="focal" style="margin-left:0;margin-right:0">
+          <svg viewBox="0 0 320 92" role="img" aria-label="Diagrama: foco principal de longe com uma pequena extensão em direção à distância intermediária">
+            <ellipse cx="52" cy="46" rx="9" ry="32" fill="#0bb5d6"/>
+            <g stroke="#e8a13a" stroke-width="2.6" stroke-linecap="round">
+              <line x1="4" y1="16" x2="52" y2="30"/><line x1="4" y1="46" x2="52" y2="46"/><line x1="4" y1="76" x2="52" y2="62"/>
+              <line x1="52" y1="30" x2="278" y2="46"/><line x1="52" y1="46" x2="278" y2="46"/><line x1="52" y1="62" x2="278" y2="46"/>
+            </g>
+            <rect x="224" y="41" width="54" height="10" rx="5" fill="#e8a13a" opacity=".9"/>
+            <circle cx="278" cy="46" r="6" fill="#e8a13a"/>
+            <text x="238" y="78" text-anchor="middle" font-size="13" fill="currentColor" font-family="Public Sans,sans-serif">longe + ganho intermediário</text>
+          </svg>
+          <figcaption>Um foco principal, com uma “margem” maior para o intermediário.</figcaption>
+        </figure>
+        <div class="focus-row">
+          <div class="focus-chip"><b>Foco principal</b>Longe</div>
+          <div class="focus-chip"><b>Ganho parcial</b>Intermediário</div>
+          <div class="focus-chip off"><b>Óculos prováveis</b>Perto</div>
+        </div>
+        <div class="pros-cons">
+          <div class="pros"><h4>Vantagens</h4><ul>
+            <li>Pode facilitar tarefas intermediárias, como painel do carro, prateleiras, computador mais afastado e celular com letras maiores</li>
+            <li>É projetada para manter um perfil visual próximo ao da monofocal convencional</li>
+            <li>Pode ser um meio-termo para quem quer um pouco mais de liberdade sem partir para EDOF ou trifocal</li>
+          </ul></div>
+          <div class="cons"><h4>Desvantagens</h4><ul>
+            <li>O ganho intermediário é parcial e varia conforme modelo, grau final, pupila e tarefa</li>
+            <li>Leitura de perto e letras pequenas continuam pedindo óculos na maioria dos casos</li>
+            <li>Não garante ausência de halos, glare ou starbursts</li>
+            <li>Custa mais que a monofocal convencional; versões tóricas existem apenas em alguns modelos</li>
+          </ul></div>
+        </div>
+        <p class="forwhom"><strong>Costuma entrar na conversa para:</strong> quem prioriza longe e contraste, aceita óculos para leitura, mas gostaria de alguma ajuda extra no intermediário. Em comorbidades oculares, também exige avaliação individual — “plus” não significa automaticamente indicada.</p>
+      </article>
+
+      <article class="lens" id="lens-torica">
+        <span class="tag">Para quem tem astigmatismo</span>
+        <h3>Monofocal tórica</h3>
+        <p class="how">É a monofocal com uma correção a mais: ela tem um desenho especial que <strong>compensa o astigmatismo</strong> da córnea — aquele grau que deixa a imagem “esticada” e borrada em todas as distâncias.</p>
+        <figure class="focal" style="margin-left:0;margin-right:0">
+          <svg viewBox="0 0 320 92" role="img" aria-label="Diagrama: lente tórica corrigindo o astigmatismo e focando em um único ponto">
+            <ellipse cx="52" cy="46" rx="9" ry="32" fill="#0bb5d6"/>
+            <path d="M52 14 Q66 46 52 78" fill="none" stroke="#07233f" stroke-width="2.4" stroke-dasharray="4 4"/>
+            <g stroke="#e8a13a" stroke-width="2.6" stroke-linecap="round">
+              <line x1="4" y1="16" x2="52" y2="30"/><line x1="4" y1="46" x2="52" y2="46"/><line x1="4" y1="76" x2="52" y2="62"/>
+              <line x1="52" y1="30" x2="262" y2="46"/><line x1="52" y1="46" x2="262" y2="46"/><line x1="52" y1="62" x2="262" y2="46"/>
+            </g>
+            <circle cx="262" cy="46" r="6" fill="#e8a13a"/>
+            <text x="215" y="78" text-anchor="middle" font-size="13" fill="currentColor" font-family="Public Sans,sans-serif">1 foco, sem astigmatismo</text>
+          </svg>
+          <figcaption>Mesmo foco principal, mas alinhada para compensar o astigmatismo regular.</figcaption>
+        </figure>
+        <div class="focus-row">
+          <div class="focus-chip"><b>Foco principal</b>Longe</div>
+          <div class="focus-chip off"><b>Óculos prováveis</b>Intermediário</div>
+          <div class="focus-chip off"><b>Óculos</b>Perto</div>
+        </div>
+        <div class="pros-cons">
+          <div class="pros"><h4>Vantagens</h4><ul>
+            <li>Pode deixar o longe nítido sem óculos, mesmo com astigmatismo regular</li>
+            <li>Perfil visual próximo ao da monofocal, sem dividir a luz entre vários focos</li>
+            <li>Pode reduzir a dependência de óculos para dirigir e ver TV</li>
+          </ul></div>
+          <div class="cons"><h4>Desvantagens</h4><ul>
+            <li>Continua precisando de óculos para perto</li>
+            <li>O alinhamento preciso importa: se a lente girar, parte da correção do astigmatismo pode se perder e, em casos selecionados, um reposicionamento pode ser discutido</li>
+            <li>Custa mais que a monofocal comum</li>
+          </ul></div>
+        </div>
+        <p class="forwhom"><strong>Costuma entrar na conversa para:</strong> quem tem astigmatismo regular clinicamente relevante — frequentemente a partir de cerca de 1 grau, mas o limite depende do exame e do objetivo — e quer priorizar o longe sem óculos, aceitando os de leitura.</p>
+      </article>
+
+      <article class="lens" id="lens-edof">
+        <span class="tag">Foco estendido</span>
+        <h3>EDOF</h3>
+        <p class="how">O nome vem do inglês <em>Extended Depth of Focus</em> — profundidade de foco estendida. A ideia é ampliar a faixa útil de visão, sobretudo do longe ao intermediário. Mas <strong>EDOF não é uma tecnologia única</strong>: alguns modelos são <strong>difrativos</strong>, com anéis ou degraus ópticos; outros são <strong>não difrativos</strong> e alongam o foco moldando a frente de onda ou as aberrações. Por isso, nem toda EDOF produz a mesma sensação de continuidade, o mesmo desempenho de perto ou o mesmo perfil de halos.</p>
+        <figure class="focal" style="margin-left:0;margin-right:0">
+          <svg viewBox="0 0 320 92" role="img" aria-label="Diagrama simplificado: a profundidade de foco é alongada do longe em direção ao intermediário">
+            <ellipse cx="52" cy="46" rx="9" ry="32" fill="#0bb5d6"/>
+            <g stroke="#e8a13a" stroke-width="2.6" stroke-linecap="round">
+              <line x1="4" y1="16" x2="52" y2="30"/><line x1="4" y1="46" x2="52" y2="46"/><line x1="4" y1="76" x2="52" y2="62"/>
+              <line x1="52" y1="30" x2="290" y2="46"/><line x1="52" y1="46" x2="290" y2="46"/><line x1="52" y1="62" x2="290" y2="46"/>
+            </g>
+            <rect x="196" y="40" width="94" height="12" rx="6" fill="#e8a13a" opacity=".85"/>
+            <text x="243" y="78" text-anchor="middle" font-size="13" fill="currentColor" font-family="Public Sans,sans-serif">foco alongado: longe → intermediário</text>
+          </svg>
+          <figcaption>Representação simplificada. A forma real dessa faixa varia conforme a tecnologia e o modelo.</figcaption>
+        </figure>
+        <div class="focus-row">
+          <div class="focus-chip"><b>Em geral, bom</b>Longe</div>
+          <div class="focus-chip"><b>Em geral, bom</b>Intermediário</div>
+          <div class="focus-chip off"><b>Variável</b>Perto</div>
+        </div>
+        <div class="pros-cons">
+          <div class="pros"><h4>Vantagens</h4><ul>
+            <li>Pode dar boa liberdade de óculos para longe e intermediário</li>
+            <li>Alguns desenhos buscam equilibrar faixa de foco, contraste e fenômenos luminosos</li>
+            <li>Pode combinar com quem usa muito computador, painel, prateleiras e celular a uma distância confortável</li>
+          </ul></div>
+          <div class="cons"><h4>Desvantagens</h4><ul>
+            <li>Perto é o ponto mais variável: letras pequenas e leitura prolongada frequentemente ainda pedem óculos</li>
+            <li>Halos, glare e starbursts podem ocorrer; não é correto prometer que toda EDOF terá menos fenômenos luminosos que toda trifocal</li>
+            <li>Modelos difrativos e não difrativos podem se comportar de forma diferente conforme pupila, iluminação e grau residual</li>
+            <li>Custo maior que o das monofocais</li>
+          </ul></div>
+        </div>
+        <p class="forwhom"><strong>Costuma entrar na conversa para:</strong> quem prioriza longe e intermediário e aceita a possibilidade de óculos para letras miúdas. A escolha do modelo específico importa tanto quanto o nome “EDOF”.</p>
+      </article>
+
+      <article class="lens" id="lens-trifocal">
+        <span class="tag">Três focos principais</span>
+        <h3>Trifocal (multifocal)</h3>
+        <p class="how">Divide a luz em <strong>três focos principais</strong>: longe, intermediário e perto. Entre as categorias deste guia, tende a ser a que mais reduz a dependência dos óculos — em troca, o sistema visual precisa se adaptar a imagens simultâneas e a selecionar a mais nítida para cada tarefa.</p>
+        <figure class="focal" style="margin-left:0;margin-right:0">
+          <svg viewBox="0 0 320 92" role="img" aria-label="Diagrama: os raios de luz se dividem em três pontos de foco — longe, intermediário e perto">
+            <ellipse cx="52" cy="46" rx="9" ry="32" fill="#0bb5d6"/>
+            <g stroke="#e8a13a" stroke-width="2.4" stroke-linecap="round" opacity=".95">
+              <line x1="4" y1="16" x2="52" y2="30"/><line x1="4" y1="46" x2="52" y2="46"/><line x1="4" y1="76" x2="52" y2="62"/>
+              <line x1="52" y1="30" x2="150" y2="46"/><line x1="52" y1="62" x2="150" y2="46"/>
+              <line x1="52" y1="30" x2="220" y2="46"/><line x1="52" y1="62" x2="220" y2="46"/>
+              <line x1="52" y1="30" x2="290" y2="46"/><line x1="52" y1="62" x2="290" y2="46"/>
+            </g>
+            <circle cx="150" cy="46" r="6" fill="#e8a13a"/><circle cx="220" cy="46" r="6" fill="#e8a13a"/><circle cx="290" cy="46" r="6" fill="#e8a13a"/>
+            <g font-size="12.5" fill="currentColor" font-family="Public Sans,sans-serif" text-anchor="middle">
+              <text x="150" y="78">perto</text><text x="220" y="78">computador</text><text x="290" y="78">longe</text>
+            </g>
+          </svg>
+          <figcaption>Três focos principais ao mesmo tempo — a adaptação visual faz parte do processo.</figcaption>
+        </figure>
+        <div class="focus-row">
+          <div class="focus-chip"><b>Em geral, bom</b>Longe</div>
+          <div class="focus-chip"><b>Em geral, bom</b>Intermediário</div>
+          <div class="focus-chip"><b>Maior chance sem óculos</b>Perto</div>
+        </div>
+        <div class="pros-cons">
+          <div class="pros"><h4>Vantagens</h4><ul>
+            <li>Maior chance, entre estas categorias, de realizar tarefas nas três distâncias sem óculos</li>
+            <li>Pode facilitar leitura, celular e computador sem trocar de óculos</li>
+          </ul></div>
+          <div class="cons"><h4>Desvantagens</h4><ul>
+            <li>Maior tendência a halos, glare e starbursts, especialmente à noite e no início da adaptação</li>
+            <li>Contraste pode ser menor em algumas condições de luz</li>
+            <li>A adaptação varia; em muitos casos evolui ao longo de semanas a meses, sem prazo garantido</li>
+            <li>Exige avaliação rigorosa de córnea, retina, nervo óptico e superfície ocular — nem todo olho é bom candidato</li>
+            <li>Em geral, está entre as opções de maior custo</li>
+          </ul></div>
+        </div>
+        <p class="forwhom"><strong>Costuma entrar na conversa para:</strong> quem valoriza muito a leitura sem óculos, tem exames favoráveis e compreende os compromissos com fenômenos luminosos e adaptação.</p>
+      </article>
+
+      <article class="lens" id="lens-premium-torica">
+        <span class="tag">Combinação</span>
+        <h3>E as versões tóricas das outras lentes?</h3>
+        <p class="how">A correção do astigmatismo pode ser <strong>combinada</strong> com diferentes desenhos ópticos. Existem modelos <strong>monofocais plus tóricos</strong> (em algumas linhas), <strong>EDOF tóricos</strong> e <strong>trifocais tóricos</strong>, além da monofocal tórica. A disponibilidade depende do fabricante, da faixa de grau e do cilindro necessário.</p>
+        <p class="how" style="margin-top:12px">Isso importa porque um astigmatismo regular relevante não corrigido pode borrar a imagem em qualquer categoria. Por outro lado, nem todo astigmatismo é regular ou totalmente corrigível pela lente; a topografia/tomografia da córnea e o cálculo cirúrgico ajudam a estimar o resultado.</p>
+        <p class="forwhom"><strong>Em resumo:</strong> primeiro conversa-se sobre o tipo de foco — único, aprimorado, estendido ou trifocal. Depois avalia-se se a versão tórica daquele desenho é indicada e está disponível para o seu grau.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="fenomenos">
+    <div class="sec-head">
+      <h2 id="fenomenos">Halos, glare e starbursts: o que são?</h2>
+      <p>Esses três termos descrevem fenômenos luminosos diferentes, mais percebidos à noite ou diante de faróis, postes e telas em ambiente escuro. Eles podem aparecer isolados ou combinados, e a intensidade varia muito de pessoa para pessoa.</p>
+    </div>
+    <div class="dys-grid">
+      <article class="dys-card">
+        <div class="dys-visual dys-halo" role="img" aria-label="Ilustração de um anel luminoso ao redor de uma luz, representando um halo"></div>
+        <h3>Halo</h3>
+        <p>É um <strong>anel ou círculo luminoso</strong> ao redor de uma fonte de luz, como se a luz tivesse uma “auréola”.</p>
+      </article>
+      <article class="dys-card">
+        <div class="dys-visual dys-glare" role="img" aria-label="Ilustração de um brilho difuso que ofusca a visão, representando glare"></div>
+        <h3>Glare (ofuscamento)</h3>
+        <p>É um <strong>brilho difuso ou véu luminoso</strong> que reduz o contraste e pode causar desconforto, dificultando enxergar detalhes perto da luz.</p>
+      </article>
+      <article class="dys-card">
+        <div class="dys-visual dys-starburst" role="img" aria-label="Ilustração de raios luminosos partindo de uma luz, representando starbursts"></div>
+        <h3>Starbursts</h3>
+        <p>São <strong>raios ou pontas de luz</strong> que partem da fonte luminosa, lembrando uma estrela ou o brilho de uma foto noturna.</p>
+      </article>
+    </div>
+    <div class="dys-note">
+      <h3>Como isso muda conforme a tecnologia?</h3>
+      <ul>
+        <li><strong>Monofocal e Monofocal Plus:</strong> por manterem um foco principal e não dividirem a luz em vários focos, tendem a ter um perfil mais simples. Ainda assim, fenômenos luminosos podem ocorrer e a Monofocal Plus não é uma garantia de noite sem halos.</li>
+        <li><strong>EDOF:</strong> depende do desenho. Modelos difrativos usam anéis ou degraus e podem produzir anéis luminosos; modelos não difrativos tentam alongar o foco sem essa divisão difrativa, mas glare, halos e starbursts continuam possíveis. Não se deve afirmar que toda EDOF causa menos fenômenos que qualquer trifocal.</li>
+        <li><strong>Trifocal:</strong> ao dividir a luz entre três focos, geralmente tem maior tendência a fenômenos luminosos noturnos. A percepção costuma mudar com a adaptação, mas a intensidade e o tempo variam conforme modelo e pessoa.</li>
+        <li><strong>Em qualquer lente:</strong> olho seco, grau residual, astigmatismo não corrigido, pupila grande no escuro, opacificação da cápsula posterior, alterações da córnea ou descentração da lente também podem causar ou piorar esses sintomas. Se forem intensos, persistentes ou piorarem, precisam ser avaliados — nem sempre a explicação é apenas “a lente”.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparativo">
+    <div class="sec-head">
+      <h2 id="comparativo">Comparativo lado a lado</h2>
+      <p>Um resumo das tendências mais comuns para reler com calma — e mostrar para a família. Não é uma tabela de notas: nenhuma célula garante o resultado de uma pessoa específica.</p>
+    </div>
+    <div class="compare">
+      <table>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Monofocal</th><th scope="col">Monofocal Plus</th><th scope="col">Monofocal tórica</th><th scope="col">EDOF</th><th scope="col">Trifocal</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Longe<small>rua, TV, dirigir</small></th>
+            <td data-lens="Monofocal">Foco principal<small>geralmente planejado para longe</small></td>
+            <td data-lens="Monofocal Plus">Foco principal<small>geralmente planejado para longe</small></td>
+            <td data-lens="Monofocal tórica">Foco principal<small>com correção do astigmatismo regular</small></td>
+            <td data-lens="EDOF">Em geral, bom<small>varia conforme modelo e grau final</small></td>
+            <td data-lens="Trifocal">Em geral, bom<small>contraste pode variar com a luz</small></td>
+          </tr>
+          <tr>
+            <th scope="row">Intermediário<small>computador, painel do carro, prateleiras</small></th>
+            <td data-lens="Monofocal">Óculos prováveis<small>sobretudo em tarefas prolongadas</small></td>
+            <td data-lens="Monofocal Plus">Ganho parcial<small>pode facilitar algumas tarefas, sem equivaler à EDOF</small></td>
+            <td data-lens="Monofocal tórica">Óculos prováveis<small>a correção do astigmatismo não cria outro foco</small></td>
+            <td data-lens="EDOF">Em geral, bom<small>é uma das principais propostas da categoria</small></td>
+            <td data-lens="Trifocal">Em geral, bom<small>um dos três focos principais</small></td>
+          </tr>
+          <tr>
+            <th scope="row">Perto<small>leitura, celular próximo, letras pequenas</small></th>
+            <td data-lens="Monofocal">Óculos<small>planeje óculos de leitura</small></td>
+            <td data-lens="Monofocal Plus">Óculos prováveis<small>especialmente para letras pequenas</small></td>
+            <td data-lens="Monofocal tórica">Óculos<small>planeje óculos de leitura</small></td>
+            <td data-lens="EDOF">Variável<small>letras pequenas frequentemente pedem óculos</small></td>
+            <td data-lens="Trifocal">Maior chance sem óculos<small>ainda assim, sem garantia absoluta</small></td>
+          </tr>
+          <tr>
+            <th scope="row">Corrige astigmatismo</th>
+            <td data-lens="Monofocal">Não, na versão comum</td>
+            <td data-lens="Monofocal Plus">Em alguns modelos tóricos</td>
+            <td data-lens="Monofocal tórica">Sim, quando regular e dentro da faixa corrigível</td>
+            <td data-lens="EDOF">Na versão tórica, quando indicada e disponível</td>
+            <td data-lens="Trifocal">Na versão tórica, quando indicada e disponível</td>
+          </tr>
+          <tr>
+            <th scope="row">Halos, glare e starbursts</th>
+            <td data-lens="Monofocal">Tendência menor<small>mas podem ocorrer por outras causas</small></td>
+            <td data-lens="Monofocal Plus">Perfil próximo ao da monofocal<small>sem garantia de ausência</small></td>
+            <td data-lens="Monofocal tórica">Tendência menor<small>alinhamento e grau residual importam</small></td>
+            <td data-lens="EDOF">Varia conforme a tecnologia<small>difrativa e não difrativa podem diferir</small></td>
+            <td data-lens="Trifocal">Tendência maior<small>intensidade e adaptação variam</small></td>
+          </tr>
+          <tr>
+            <th scope="row">Adaptação visual</th>
+            <td data-lens="Monofocal">Em geral, mais simples<small>a recuperação cirúrgica ainda varia</small></td>
+            <td data-lens="Monofocal Plus">Em geral, mais simples<small>sem prazo igual para todos</small></td>
+            <td data-lens="Monofocal tórica">Em geral, mais simples<small>posição da lente é acompanhada</small></td>
+            <td data-lens="EDOF">Variável<small>frequentemente evolui em semanas, podendo levar mais</small></td>
+            <td data-lens="Trifocal">Variável<small>em muitos casos, semanas a meses</small></td>
+          </tr>
+          <tr>
+            <th scope="row">Custo relativo</th>
+            <td data-lens="Monofocal">$</td>
+            <td data-lens="Monofocal Plus">$–$$</td>
+            <td data-lens="Monofocal tórica">$$</td>
+            <td data-lens="EDOF">$$$</td>
+            <td data-lens="Trifocal">$$$<small>versões tóricas podem custar mais</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note"><strong>Como ler esta tabela:</strong> “em geral” e “provável” descrevem tendências, não promessas. O desempenho real depende do modelo exato, do alvo de grau escolhido, de um eventual grau residual, do astigmatismo, do tamanho da pupila, da superfície ocular, da córnea, da retina, da iluminação, da distância e do tamanho da letra. O custo é apenas relativo e deve ser confirmado no orçamento do seu caso.</p>
+    <div class="adaptation">
+      <h3>Adaptação visual: uma linha do tempo sem prazo fixo</h3>
+      <ol>
+        <li><b>Primeiros dias</b><span>Oscilações de nitidez podem ocorrer durante a recuperação inicial e o uso dos colírios. Siga as orientações e os retornos programados.</span></li>
+        <li><b>Primeiras semanas</b><span>Muitas pessoas percebem a visão mais estável e começam a se acostumar com a nova forma de focalizar e com eventuais fenômenos luminosos.</span></li>
+        <li><b>Meses seguintes</b><span>A adaptação cerebral pode continuar, principalmente com EDOF e trifocal. Não há uma data em que ela “termina” para todos.</span></li>
+      </ol>
+      <p>Se a visão piorar, os fenômenos luminosos forem muito incômodos ou não houver melhora conforme o esperado, o olho deve ser reavaliado. Olho seco, grau residual, inflamação, opacificação da cápsula ou outras condições podem precisar de tratamento e não devem ser atribuídos automaticamente à adaptação.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="qual">
+    <div class="sec-head">
+      <h2 id="qual">“Qual é pra mim?”</h2>
+      <p>Toque nas frases que combinam com você. Esta é uma ferramenta <strong>educativa</strong> para organizar prioridades e destacar temas para conversar na consulta — <strong>não é um teste diagnóstico nem uma indicação automática de lente</strong>. Uma opção destacada aqui pode ser descartada depois dos exames, e outra não destacada pode fazer sentido no seu caso.</p>
+    </div>
+    <div class="profile-chips" role="group" aria-label="Seu estilo de vida">
+      <button type="button" class="chip" data-profile="noite" aria-pressed="false">Dirijo muito à noite</button>
+      <button type="button" class="chip" data-profile="leitura" aria-pressed="false">Quero ler sem óculos</button>
+      <button type="button" class="chip" data-profile="tela" aria-pressed="false">Passo o dia no computador/celular</button>
+      <button type="button" class="chip" data-profile="astig" aria-pressed="false">Tenho astigmatismo</button>
+      <button type="button" class="chip" data-profile="oculos" aria-pressed="false">Não me importo de usar óculos</button>
+    </div>
+    <div class="profile-result" id="profile-result" aria-live="polite">
+      <h3>Comece tocando em uma frase acima</h3>
+      <p>Você pode escolher mais de uma. As categorias relacionadas ao tema serão destacadas na seção “Os tipos de lente, um por um”, apenas como ponto de partida para a conversa.</p>
+    </div>
+
+    <div class="health-grid">
+      <div class="health-card">
+        <h3>Saúde da retina e do nervo óptico</h3>
+        <p>Condições como degeneração macular, retinopatia diabética ou glaucoma podem reduzir o benefício de tecnologias que dividem a luz. Em determinadas situações, uma monofocal — convencional ou, em casos selecionados, plus — pode ser uma alternativa interessante; em outras, mesmo ela terá benefício limitado pela doença. Tipo, gravidade, potencial visual e expectativas precisam ser avaliados individualmente.</p>
+      </div>
+      <div class="health-card">
+        <h3>Saúde da córnea e da superfície ocular</h3>
+        <p>Ceratocone, irregularidade corneana, olho seco importante ou cirurgia refrativa prévia (LASIK/PRK) mudam o cálculo, a previsibilidade e a tolerância a fenômenos luminosos. Dependendo do achado, algumas tecnologias podem ser desaconselhadas e outras, consideradas com cautela. Topografia, tomografia e avaliação da superfície ocular ajudam nessa decisão.</p>
+      </div>
+      <div class="health-card">
+        <h3>Seus dois olhos juntos</h3>
+        <p>A escolha é planejada para os dois olhos em conjunto. Em situações selecionadas, pode-se conversar sobre estratégias diferentes em cada olho — por exemplo, um alvo levemente mais para perto em um deles. Isso não é uma regra e precisa considerar dominância ocular, diferença de grau, atividades e tolerância a essa diferença.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="duvidas">
+    <div class="sec-head">
+      <h2 id="duvidas">Dúvidas frequentes</h2>
+    </div>
+    <details>
+      <summary>Depois da cirurgia, vou ficar totalmente sem óculos?</summary>
+      <p>Depende da lente, do modelo, do grau final e do seu olho. A trifocal tende a oferecer a maior chance de independência nas três distâncias; a EDOF costuma priorizar longe e intermediário, com perto variável; a Monofocal Plus pode ajudar um pouco no intermediário, mas leitura e letras pequenas frequentemente ainda pedem óculos; na monofocal convencional ou tórica, os óculos de leitura fazem parte do plano. Nenhuma lente garante 100% de independência em todas as situações.</p>
+    </details>
+    <details>
+      <summary>A lente dura para sempre? Pode “vencer” ou sair do lugar?</summary>
+      <p>A lente intraocular é feita para permanecer no olho por toda a vida: ela não tem prazo de validade como um produto de prateleira e, em condições normais, não precisa ser trocada nem é percebida dentro do olho. Deslocamentos são incomuns e, quando acontecem, precisam de avaliação. Se a visão embaçar meses ou anos depois, uma causa possível é a opacificação da cápsula posterior — explicada na próxima pergunta — e não o “vencimento” da lente.</p>
+    </details>
+    <details>
+      <summary>O que é catarata secundária ou opacificação da cápsula posterior?</summary>
+      <p>Durante a cirurgia, a lente intraocular é colocada dentro de uma fina membrana natural chamada cápsula, que funcionava como o “envelope” do cristalino. Meses ou anos depois, células podem crescer sobre a parte posterior dessa cápsula e deixá-la opaca. Isso é a <strong>opacificação da cápsula posterior</strong>, popularmente chamada de <strong>catarata secundária</strong>.</p>
+      <p>Ela pode causar embaçamento progressivo, perda de contraste e aumento de brilho ou halos, como se a catarata estivesse “voltando”. Mas <strong>não significa que a catarata voltou, que a lente perdeu a validade ou que a lente precise ser trocada</strong>: o problema está na cápsula atrás dela.</p>
+      <p>Quando a opacificação prejudica a visão e o exame confirma o diagnóstico, o tratamento habitual é a <strong>capsulotomia com laser YAG</strong>, um procedimento rápido realizado no consultório para abrir uma pequena janela na cápsula opaca e permitir novamente a passagem da luz. Nem todo caso precisa de laser imediatamente, e o médico explica benefícios, momento adequado e riscos antes de indicar.</p>
+    </details>
+    <details>
+      <summary>Posso trocar a lente depois, se não me adaptar?</summary>
+      <p>Trocar é possível em situações selecionadas, mas é uma nova cirurgia, com riscos próprios — por isso a escolha é feita com tanto cuidado antes. Antes de pensar em troca, é preciso investigar causas tratáveis de insatisfação, como olho seco, grau residual, astigmatismo, opacificação da cápsula ou posição da lente. A adaptação, especialmente com EDOF e trifocal, pode evoluir por semanas a meses, mas não há prazo garantido nem certeza de que todos os fenômenos luminosos desaparecerão.</p>
+    </details>
+    <details>
+      <summary>A lente mais cara é sempre a melhor?</summary>
+      <p>Não. A trifocal tende a libertar mais dos óculos, mas pode cobrar em fenômenos luminosos e exige avaliação rigorosa do olho. Para quem dirige muito à noite, uma monofocal ou Monofocal Plus pode fazer mais sentido; para quem prioriza o intermediário, uma EDOF específica pode ser considerada; e, em determinadas comorbidades, uma tecnologia mais simples pode ser preferível. “Premium” descreve recursos da tecnologia, não uma garantia de ser a ideal para você.</p>
+    </details>
+    <details>
+      <summary>Os dois olhos recebem a mesma lente?</summary>
+      <p>Na maioria dos casos, sim — o mesmo tipo nos dois olhos, com o grau calculado para cada um. Em situações específicas, pode-se planejar uma pequena diferença de foco entre os olhos para ampliar a faixa de visão. Isso é definido no planejamento, junto com você.</p>
+    </details>
+    <details>
+      <summary>Quais exames definem a minha lente?</summary>
+      <p>Principalmente a biometria (medidas do olho para calcular o grau da lente), a avaliação da córnea (topografia/tomografia, que mostra o astigmatismo) e o exame da retina. Somados ao seu estilo de vida, eles ajudam a estimar quais lentes são adequadas, quais riscos e compromissos existem e qual resultado é realisticamente esperado no seu caso.</p>
+    </details>
+  </section>
+
+  <section aria-labelledby="aviso">
+    <div class="disclaimer">
+      <h2 id="aviso">Um aviso importante</h2>
+      <p>Este guia é educativo e não substitui a consulta. A indicação final da lente depende dos seus exames e da avaliação individual do Dr. Bernardo — resultados variam de pessoa para pessoa e nenhuma lente promete visão perfeita sem óculos em todas as situações. Traga suas dúvidas anotadas: escolher bem essa lente é uma decisão duradoura, que acompanha você todos os dias.</p>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h2>Quer conversar sobre a sua lente?</h2>
+    <p>Agende sua avaliação de catarata em Itabuna/BA e receba um planejamento individualizado, com os exames e a conversa que definem as opções mais adequadas para os seus olhos e para a sua rotina.</p>
+    <a class="btn btn-wa" href="https://wa.me/5573920030827" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Dr. Bernardo Almeida · CRM-BA 25498 · RQE 21239 · DayHORC — Itabuna/BA</span>
+    <span>
+      <a href="https://www.drbernardoalmeida.com.br/">Voltar ao site principal</a>
+      &nbsp;·&nbsp;
+      <a href="https://wa.me/5573920030827" target="_blank" rel="noopener">WhatsApp</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var simData = {
+    monofocal: {
+      longe:[0,"Foco principal","v-good"], comp:[3,"Óculos prováveis","v-bad"], perto:[5.5,"Óculos de leitura","v-bad"],
+      halos:0.12, noite:["Tendência menor","v-good"],
+      caption:"<strong>Monofocal:</strong> foco principal geralmente no longe, com perfil visual mais simples. Intermediário e perto frequentemente pedem óculos. Halos, glare e starbursts têm tendência menor, mas ainda podem ocorrer por outras causas."
+    },
+    plus: {
+      longe:[0,"Foco principal","v-good"], comp:[1.5,"Ganho parcial","v-mid"], perto:[4.6,"Óculos prováveis","v-bad"],
+      halos:0.18, noite:["Próximo à monofocal","v-good"],
+      caption:"<strong>Monofocal Plus:</strong> mantém o foco principal no longe e acrescenta um ganho parcial de profundidade de foco para o intermediário. Não equivale a uma EDOF: leitura e letras pequenas continuam pedindo óculos na maioria dos casos, e não há garantia de ausência de fenômenos luminosos."
+    },
+    torica: {
+      longe:[0,"Foco principal + astigmatismo","v-good"], comp:[3,"Óculos prováveis","v-bad"], perto:[5.5,"Óculos de leitura","v-bad"],
+      halos:0.12, noite:["Tendência menor","v-good"],
+      caption:"<strong>Monofocal tórica:</strong> mantém o foco principal da monofocal e compensa o astigmatismo regular. Isso pode melhorar muito o longe sem óculos, mas não cria foco intermediário nem de perto."
+    },
+    edof: {
+      longe:[0.3,"Em geral, bom","v-good"], comp:[0.6,"Em geral, bom","v-good"], perto:[2.8,"Variável","v-mid"],
+      halos:0.5, noite:["Varia por tecnologia","v-mid"],
+      caption:"<strong>EDOF:</strong> busca ampliar a faixa útil do longe ao intermediário. O perto e os fenômenos luminosos variam conforme o modelo ser difrativo ou não difrativo, além de pupila, iluminação e grau residual. Letras pequenas frequentemente ainda pedem óculos."
+    },
+    trifocal: {
+      longe:[0.5,"Em geral, bom","v-good"], comp:[0.5,"Em geral, bom","v-good"], perto:[0.6,"Maior chance sem óculos","v-good"],
+      halos:1, noite:["Tendência maior","v-mid"],
+      caption:"<strong>Trifocal:</strong> oferece três focos principais e tende a dar a maior chance de independência dos óculos. Em contrapartida, halos, glare e starbursts tendem a ser mais perceptíveis, com adaptação variável ao longo de semanas a meses."
+    }
+  };
+  var tabs = document.querySelectorAll(".sim-tab");
+  function setSim(key){
+    var d = simData[key];
+    ["longe","comp","perto"].forEach(function(k){
+      document.getElementById("view-"+k).style.filter = "blur("+d[k][0]+"px)";
+      var v = document.getElementById("verdict-"+k);
+      v.textContent = d[k][1]; v.className = "verdict "+d[k][2];
+    });
+    ["halo1","halo2"].forEach(function(id){
+      var h = document.getElementById(id);
+      h.style.opacity = d.halos;
+      h.style.transform = "scale("+(0.7 + d.halos*0.45)+")";
+    });
+    var n = document.getElementById("verdict-noite");
+    n.textContent = d.noite[0]; n.className = "verdict "+d.noite[1];
+    document.getElementById("sim-caption").innerHTML = d.caption;
+    tabs.forEach(function(t){ t.setAttribute("aria-pressed", t.dataset.lens===key ? "true":"false"); });
+  }
+  tabs.forEach(function(t){ t.addEventListener("click", function(){ setSim(t.dataset.lens); }); });
+  setSim("monofocal");
+
+  var profiles = {
+    noite:  {lens:["lens-monofocal","lens-plus","lens-torica","lens-edof"], title:"Para conversar: dirigir à noite é prioridade",
+      text:"Nesse perfil, vale discutir com atenção halos, glare e starbursts. Monofocal, Monofocal Plus e monofocal tórica tendem a ter perfil luminoso mais simples; uma EDOF específica pode ser considerada conforme sua tecnologia, sem presumir que toda EDOF terá poucos fenômenos. A trifocal exige cautela e expectativas bem alinhadas."},
+    leitura:{lens:["lens-trifocal","lens-edof"], title:"Para conversar: ler sem óculos é prioridade",
+      text:"A trifocal tende a oferecer a maior chance de leitura sem óculos. A EDOF pode ajudar em algumas tarefas de perto, mas letras miúdas frequentemente ainda pedem óculos. Monofocal Plus não deve ser confundida com uma lente de leitura: seu ganho principal é intermediário e parcial."},
+    tela:   {lens:["lens-plus","lens-edof","lens-trifocal"], title:"Para conversar: telas ocupam grande parte do dia",
+      text:"A distância exata da tela importa. A Monofocal Plus pode facilitar algumas tarefas intermediárias; a EDOF costuma ter proposta mais ampla para longe e intermediário, variando por tecnologia; a trifocal também cobre essa faixa e acrescenta foco de perto. Nenhuma dessas observações, isoladamente, indica uma lente."},
+    astig:  {lens:["lens-torica","lens-premium-torica"], title:"Para conversar: você tem astigmatismo",
+      text:"Se o astigmatismo for regular e clinicamente relevante, a versão tórica pode entrar no planejamento — na monofocal, em alguns modelos Monofocal Plus, na EDOF ou na trifocal, conforme disponibilidade e grau. A regularidade da córnea e o astigmatismo residual esperado precisam ser medidos."},
+    oculos: {lens:["lens-monofocal","lens-plus","lens-torica"], title:"Para conversar: óculos não são um problema",
+      text:"Nesse caso, vale comparar monofocal convencional, Monofocal Plus e monofocal tórica conforme astigmatismo, desejo de algum ganho intermediário, contraste, fenômenos luminosos e custo. Aceitar óculos não torna uma dessas opções automaticamente indicada."}
+  };
+  var chips = document.querySelectorAll(".chip");
+  var result = document.getElementById("profile-result");
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      var on = chip.getAttribute("aria-pressed")==="true";
+      chip.setAttribute("aria-pressed", on ? "false":"true");
+      renderProfiles();
+    });
+  });
+  function renderProfiles(){
+    var active = [];
+    chips.forEach(function(c){ if(c.getAttribute("aria-pressed")==="true") active.push(c.dataset.profile); });
+    document.querySelectorAll(".lens").forEach(function(l){ l.classList.remove("highlight"); });
+    if(!active.length){
+      result.innerHTML = "<h3>Comece tocando em uma frase acima</h3><p>Você pode escolher mais de uma. As categorias relacionadas ao tema serão destacadas na seção “Os tipos de lente, um por um”, apenas como ponto de partida para a conversa.</p>";
+      return;
+    }
+    var html = "";
+    active.forEach(function(key){
+      var p = profiles[key];
+      html += "<h3>"+p.title+"</h3><p>"+p.text+"</p>";
+      p.lens.forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add("highlight");
+      });
+    });
+    html += "<p><strong>Importante:</strong> isto não é uma indicação automática. Leve suas prioridades para a consulta; com biometria, exames da córnea e da superfície ocular, avaliação da retina e do nervo óptico e conversa sobre expectativas, o Dr. Bernardo define quais opções são realmente adequadas — inclusive se alguma destacada aqui deve ser descartada.</p>";
+    result.innerHTML = html;
+  }
+})();
+</script>
+</body>
+</html>
