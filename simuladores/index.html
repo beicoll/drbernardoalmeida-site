@@ -774,7 +774,13 @@
     }
   });
 
-  selectCond("catarata");
+  // Link direto por patologia: /simuladores/?catarata ou ?condicao=catarata
+  var q = new URLSearchParams(location.search);
+  var inicial = (q.get("condicao") || "").toLowerCase();
+  if (ORDER.indexOf(inicial) < 0) {
+    inicial = ORDER.filter(function(c){ return q.has(c); })[0] || "catarata";
+  }
+  selectCond(inicial);
   setCompareOn(true);
   apply();
 })();
