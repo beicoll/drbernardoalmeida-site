@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Simuladores Visuais — Como Você Enxerga? | Dr. Bernardo Almeida</title>
+<meta name="description" content="Veja como enxerga quem tem catarata, miopia, astigmatismo, ceratocone, glaucoma e presbiopia. Simulação educativa interativa." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#041e30; --navy2:#062a42; --navy3:#0a3a5c;
+    --cyan:#1fc8ee; --cyan2:#7fe3ff; --ink:#eef7fc; --muted:#a9c6d8;
+    --card:rgba(255,255,255,.055); --line:rgba(127,227,255,.18);
+    --green:#1faa59; --red:#ff7a7a; --amber:#ffc46b;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -5%, rgba(31,200,238,.20), transparent 60%),
+      radial-gradient(700px 500px at -10% 30%, rgba(10,90,140,.35), transparent 60%),
+      linear-gradient(180deg,#05263d 0%, var(--navy) 340px, #031826 100%);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Archivo",sans-serif; margin:0; line-height:1.08}
+  p{margin:0}
+  a{color:inherit}
+  button{font-family:inherit; cursor:pointer}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 18px}
+
+  /* ---------- identidade ---------- */
+  .brand{display:flex; align-items:center; gap:12px; padding:18px 0 6px}
+  .brand .eye{flex:0 0 auto; width:52px; height:52px; border-radius:50%;
+    background:radial-gradient(circle at 50% 42%, #0d4a70, #041e30 72%);
+    border:1.5px solid rgba(127,227,255,.45); display:grid; place-items:center}
+  .brand b{font-family:"Archivo"; font-size:1.06rem; letter-spacing:.01em; display:block}
+  .brand span{color:var(--muted); font-size:.84rem; font-weight:600}
+  .brand .rqe{margin-left:auto; text-align:right; color:var(--cyan2); font-size:.78rem; font-weight:800; line-height:1.5}
+  @media(max-width:560px){ .brand .rqe{display:none} }
+
+  /* ---------- hero ---------- */
+  .hero{padding:22px 0 8px; max-width:820px}
+  .kicker{color:var(--cyan); font-weight:900; letter-spacing:.16em; font-size:.76rem; text-transform:uppercase}
+  .hero h1{font-size:clamp(2.15rem,6.2vw,3.7rem); font-weight:900; margin:10px 0 12px}
+  .hero h1 em{font-style:normal; color:var(--cyan)}
+  .hero p{color:var(--muted); font-size:clamp(1rem,2.6vw,1.16rem); line-height:1.6; font-weight:500}
+  .hero p b{color:var(--ink)}
+
+  /* ---------- seletor de condições ---------- */
+  .conds{display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin:24px 0 14px}
+  @media(max-width:860px){ .conds{grid-template-columns:repeat(3,1fr)} }
+  .cond{
+    min-height:64px; border-radius:16px; border:1.5px solid var(--line);
+    background:var(--card); color:var(--ink); padding:10px 6px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+    font-weight:800; font-size:.92rem; transition:border-color .15s, background .15s, transform .1s;
+  }
+  .cond svg{width:26px; height:26px; stroke:var(--cyan2)}
+  .cond small{color:var(--muted); font-weight:700; font-size:.7rem}
+  .cond:active{transform:scale(.97)}
+  .cond[aria-pressed="true"]{
+    background:linear-gradient(160deg, rgba(31,200,238,.30), rgba(31,200,238,.10));
+    border-color:var(--cyan); box-shadow:0 6px 24px rgba(31,200,238,.22);
+  }
+  .cond[aria-pressed="true"] small{color:var(--cyan2)}
+
+  /* ---------- palco ---------- */
+  .stage-card{
+    border:1.5px solid var(--line); border-radius:24px; padding:10px;
+    background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .stage{
+    position:relative; border-radius:16px; overflow:hidden; aspect-ratio:8/5;
+    background:#0a2c44; touch-action:pan-y; user-select:none; -webkit-user-select:none;
+  }
+  .layer{position:absolute; inset:0; will-change:filter,transform,opacity}
+  .layer svg{width:100%; height:100%; display:block}
+  .sim-stack{position:absolute; inset:0; overflow:hidden}
+  .veil{position:absolute; inset:0; opacity:0; pointer-events:none;
+    background:linear-gradient(180deg, rgba(214,164,65,.55), rgba(176,124,32,.62));
+    mix-blend-mode:multiply;}
+  .haze{position:absolute; inset:0; opacity:0; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 42%, rgba(240,230,205,.55), rgba(230,215,175,.25) 70%);}
+  .vignette{position:absolute; inset:0; opacity:0; pointer-events:none}
+  .glare{position:absolute; width:26%; aspect-ratio:1; border-radius:50%; opacity:0; pointer-events:none;
+    transform:translate(-50%,-50%) scale(.6);
+    background:radial-gradient(circle, rgba(255,252,225,.95) 0%, rgba(255,240,180,.55) 22%, rgba(255,230,150,.18) 48%, transparent 70%);}
+  .glare.cool{background:radial-gradient(circle, rgba(230,250,255,.95) 0%, rgba(160,225,255,.5) 22%, rgba(140,210,255,.16) 48%, transparent 70%)}
+
+  .tag{position:absolute; z-index:6; font-size:.72rem; font-weight:900; letter-spacing:.06em;
+    padding:6px 10px; border-radius:999px; background:rgba(3,24,38,.78); color:var(--cyan2);
+    border:1px solid rgba(127,227,255,.4); pointer-events:none; backdrop-filter:blur(4px)}
+  .tag.normal{top:10px; left:10px}
+  .tag.sim{top:10px; right:10px; color:#fff; background:rgba(8,80,110,.85)}
+  .tag.near{bottom:10px; right:10px}
+
+  .divider{position:absolute; top:0; bottom:0; z-index:7; width:0; }
+  .divider .line{position:absolute; top:0; bottom:0; left:-1.5px; width:3px; background:#fff;
+    box-shadow:0 0 0 1px rgba(0,0,0,.35), 0 0 18px rgba(31,200,238,.8)}
+  .divider .handle{
+    position:absolute; top:50%; left:0; transform:translate(-50%,-50%);
+    width:52px; height:52px; border-radius:50%; border:2.5px solid #fff;
+    background:linear-gradient(160deg,#0d5a80,#062a42); color:#fff;
+    display:grid; place-items:center; font-size:1.05rem; font-weight:900;
+    box-shadow:0 8px 24px rgba(0,0,0,.5); cursor:ew-resize; touch-action:none; padding:0;
+  }
+  .divider .handle:focus-visible{outline:3px solid var(--cyan); outline-offset:2px}
+
+  /* ---------- controles ---------- */
+  .controls{padding:16px 6px 8px}
+  .controls-top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
+  .controls-top h2{font-size:clamp(1.35rem,4vw,1.8rem); font-weight:900}
+  .controls-top .tagline{color:var(--cyan2); font-weight:700}
+  .value-badge{margin-left:auto; background:rgba(31,200,238,.16); border:1.5px solid var(--cyan);
+    color:#fff; font-weight:900; border-radius:999px; padding:8px 16px; font-size:.95rem; white-space:nowrap}
+  .slider-row{display:flex; align-items:center; gap:14px; margin-top:14px}
+  .slider-row .end{font-size:.8rem; font-weight:800; color:var(--muted); white-space:nowrap}
+  input[type=range]{flex:1; appearance:none; -webkit-appearance:none; height:14px; border-radius:999px;
+    background:linear-gradient(90deg, var(--cyan) var(--fill,55%), rgba(255,255,255,.16) var(--fill,55%));
+    outline:none; min-height:44px; background-clip:content-box; padding:15px 0; cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:38px; height:38px; border-radius:50%;
+    background:#fff; border:4px solid var(--cyan); box-shadow:0 4px 16px rgba(0,0,0,.5); cursor:grab}
+  input[type=range]::-moz-range-thumb{width:32px; height:32px; border-radius:50%;
+    background:#fff; border:4px solid var(--cyan); box-shadow:0 4px 16px rgba(0,0,0,.5); cursor:grab}
+  .presets{display:flex; gap:10px; margin-top:6px; flex-wrap:wrap}
+  .preset{flex:1; min-width:96px; min-height:50px; border-radius:14px; border:1.5px solid var(--line);
+    background:var(--card); color:var(--ink); font-weight:800; font-size:.95rem}
+  .preset[aria-pressed="true"]{border-color:var(--cyan); background:rgba(31,200,238,.20); color:#fff}
+  .compare-row{display:flex; gap:10px; margin-top:10px; flex-wrap:wrap}
+  .compare-btn{flex:1; min-width:150px; min-height:50px; border-radius:14px; font-weight:800; font-size:.95rem;
+    border:1.5px solid var(--line); background:transparent; color:var(--muted)}
+  .compare-btn[aria-pressed="true"]{background:#fff; color:var(--navy2); border-color:#fff}
+  .hint{color:var(--muted); font-size:.86rem; font-weight:600; margin-top:12px; line-height:1.55}
+
+  /* ---------- explicação ---------- */
+  .info{display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:14px; margin:22px 0 6px}
+  @media(max-width:860px){ .info{grid-template-columns:1fr} }
+  .panel{border:1.5px solid var(--line); border-radius:var(--radius); background:var(--card); padding:20px}
+  .panel h3{font-size:1.02rem; font-weight:900; color:var(--cyan2); margin-bottom:10px;
+    text-transform:uppercase; letter-spacing:.07em}
+  .panel p{color:#d7e9f3; line-height:1.65; font-weight:500}
+  .panel ul{margin:0; padding:0; list-style:none}
+  .panel li{color:#d7e9f3; line-height:1.5; font-weight:600; padding:7px 0 7px 26px; position:relative;
+    border-bottom:1px solid rgba(127,227,255,.10)}
+  .panel li:last-child{border-bottom:0}
+  .panel li::before{content:""; position:absolute; left:2px; top:14px; width:9px; height:9px;
+    border-radius:50%; background:var(--cyan)}
+  .panel.warn{border-color:rgba(255,196,107,.45); background:rgba(255,196,107,.06)}
+  .panel.warn h3{color:var(--amber)}
+  .panel.warn li::before{background:var(--amber)}
+
+  /* ---------- alerta urgente ---------- */
+  .urgent{margin:26px 0 6px; border-radius:var(--radius); padding:22px;
+    border:1.5px solid rgba(255,122,122,.5); background:linear-gradient(160deg, rgba(150,30,30,.28), rgba(90,15,15,.18))}
+  .urgent h2{font-size:1.3rem; font-weight:900; color:#ffb3b3}
+  .urgent p{color:#f3d9d9; line-height:1.65; margin-top:8px; font-weight:500}
+  .urgent b{color:#fff}
+
+  /* ---------- CTA ---------- */
+  .cta{display:grid; grid-template-columns:1.4fr 1fr; gap:14px; margin:26px 0 8px}
+  @media(max-width:700px){ .cta{grid-template-columns:1fr} }
+  .cta a{display:flex; align-items:center; justify-content:center; gap:10px; text-decoration:none;
+    min-height:62px; border-radius:18px; font-weight:900; font-size:1.05rem; padding:14px 18px; text-align:center}
+  .cta .whats{background:linear-gradient(160deg,#25c05e,#148544); color:#fff;
+    box-shadow:0 12px 32px rgba(31,170,89,.35)}
+  .cta .share{background:rgba(255,255,255,.08); border:1.5px solid var(--line); color:var(--ink);
+    font-family:inherit; cursor:pointer}
+  .cta small{display:block; font-weight:700; opacity:.85; font-size:.8rem; margin-top:2px}
+
+  .disclaimer{margin:22px 0 0; padding:18px 20px; border-radius:var(--radius);
+    border:1px dashed rgba(127,227,255,.35); color:var(--muted); line-height:1.65; font-weight:500; font-size:.94rem}
+  .disclaimer b{color:var(--cyan2)}
+  footer{padding:26px 0 34px; color:var(--muted); font-size:.9rem; line-height:1.7; font-weight:600}
+  footer a{color:var(--cyan2); font-weight:800; text-decoration:none; display:inline-block; padding:6px 0}
+  .toast{position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translate(-50%,80px); background:#fff; color:var(--navy2); font-weight:900;
+    padding:14px 22px; border-radius:999px; box-shadow:0 16px 40px rgba(0,0,0,.5);
+    transition:transform .3s; z-index:50; max-width:92vw; text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+  @media(max-width:560px){ .tag.near{display:none} }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="brand">
+    <div class="eye" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+        <path d="M3 24c6-9 13-13.5 21-13.5S39 15 45 24c-6 9-13 13.5-21 13.5S9 33 3 24Z" stroke="#1fc8ee" stroke-width="2.6"/>
+        <circle cx="24" cy="24" r="8.5" stroke="#7fe3ff" stroke-width="2.6"/>
+        <circle cx="24" cy="24" r="3.2" fill="#1fc8ee"/>
+      </svg>
+    </div>
+    <div>
+      <b>Dr. Bernardo Almeida</b>
+      <span>Oftalmologia Clínica e Cirúrgica · DayHORC · Itabuna/BA</span>
+    </div>
+    <div class="rqe">CRM-BA 25498<br>RQE 21239</div>
+  </header>
+
+  <section class="hero">
+    <div class="kicker">Simuladores visuais</div>
+    <h1>Como você <em>enxerga?</em></h1>
+    <p>Escolha uma condição, arraste o controle e veja a mesma rua mudar diante dos seus olhos.
+       É assim que muita gente enxerga <b>sem perceber</b> — e entender isso é o primeiro passo para cuidar da visão.</p>
+  </section>
+
+  <!-- seletor -->
+  <nav class="conds" id="conds" aria-label="Escolha a condição para simular"></nav>
+
+  <!-- palco -->
+  <section class="stage-card" aria-label="Simulador visual">
+    <div class="stage" id="stage">
+      <!-- cena normal -->
+      <div class="layer" aria-hidden="true">
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><use href="#farArt"/><use href="#nearArt"/></svg>
+      </div>
+      <!-- cena simulada -->
+      <div class="sim-stack" id="simStack" aria-hidden="true">
+        <div class="layer" id="farMain"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><use href="#farArt"/></svg></div>
+        <div class="layer" id="ghost1" style="opacity:0"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><use href="#farArt"/><use href="#nearArt"/></svg></div>
+        <div class="layer" id="ghost2" style="opacity:0"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><use href="#farArt"/><use href="#nearArt"/></svg></div>
+        <div class="layer" id="ghost3" style="opacity:0"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><use href="#farArt"/><use href="#nearArt"/></svg></div>
+        <div class="layer" id="nearMain"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><use href="#nearArt"/></svg></div>
+        <div class="veil" id="veil"></div>
+        <div class="haze" id="haze"></div>
+        <div class="glare" style="left:27.8%;top:27%"></div>
+        <div class="glare" style="left:72.2%;top:27%"></div>
+        <div class="glare cool" data-x="41.5" data-y="71" style="left:41.5%;top:71%"></div>
+        <div class="glare cool" data-x="58.5" data-y="71" style="left:58.5%;top:71%"></div>
+        <div class="vignette" id="vignette"></div>
+      </div>
+
+      <span class="tag normal" id="tagNormal">Visão normal</span>
+      <span class="tag sim" id="tagSim">Catarata</span>
+      <span class="tag near">perto: celular e jornal</span>
+
+      <div class="divider" id="divider">
+        <div class="line"></div>
+        <button class="handle" id="handle" role="slider" aria-label="Comparador: arraste para revelar a visão normal ou a simulada"
+                aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Metade normal, metade simulada">⇔</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="controls-top">
+        <h2 id="condTitle">Catarata</h2>
+        <span class="tagline" id="condTagline"></span>
+        <span class="value-badge" id="valueBadge"></span>
+      </div>
+
+      <div class="slider-row">
+        <span class="end" id="sliderMin">Leve</span>
+        <input type="range" id="intensity" min="0" max="100" value="55" step="1"
+               aria-label="Intensidade da simulação">
+        <span class="end" id="sliderMax">Avançada</span>
+      </div>
+
+      <div class="presets" id="presets" role="group" aria-label="Níveis rápidos"></div>
+
+      <div class="compare-row">
+        <button class="compare-btn" id="btnCompare" aria-pressed="true">⇔ Comparar com visão normal</button>
+        <button class="compare-btn" id="btnFull" aria-pressed="false">Ver simulação na tela inteira</button>
+      </div>
+      <p class="hint" id="stageHint"></p>
+    </div>
+  </section>
+
+  <!-- explicação -->
+  <section class="info" aria-live="polite">
+    <div class="panel">
+      <h3 id="infoWhatTitle">O que é</h3>
+      <p id="infoWhat"></p>
+    </div>
+    <div class="panel">
+      <h3>Sinais comuns</h3>
+      <ul id="infoSigns"></ul>
+    </div>
+    <div class="panel warn">
+      <h3>Quando procurar o oftalmologista</h3>
+      <ul id="infoWhen"></ul>
+    </div>
+  </section>
+
+  <section class="urgent">
+    <h2>⚠ Sinais que não podem esperar</h2>
+    <p>Procure atendimento <b>no mesmo dia</b> se tiver: perda súbita de visão ou uma “sombra/cortina” cobrindo parte do campo visual,
+       flashes de luz com muitas moscas volantes novas, dor forte no olho com vermelhidão e náusea, ou trauma ocular.
+       Nesses casos, não espere a próxima consulta de rotina.</p>
+  </section>
+
+  <section class="cta">
+    <a class="whats" href="https://wa.me/5573920030287?text=Ol%C3%A1%2C%20Dr.%20Bernardo!%20Vi%20os%20simuladores%20visuais%20no%20site%20e%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20da%20minha%20vis%C3%A3o." target="_blank" rel="noopener">
+      <span>Agendar avaliação no WhatsApp<small>(73) 92003-0287 · DayHORC Itabuna/BA</small></span>
+    </a>
+    <button class="share" id="btnShare" type="button">
+      <span>Enviar para a família<small>Mostre como você enxerga — ou como seu pai e sua mãe podem estar enxergando</small></span>
+    </button>
+  </section>
+
+  <p class="disclaimer"><b>Simulação educativa e aproximada.</b> As imagens mostram, de forma simplificada, como cada condição
+     pode afetar a visão. Cada olho é único: a intensidade real varia de pessoa para pessoa e esta página
+     <b>não é um diagnóstico</b> nem substitui o exame oftalmológico completo. Se você se reconheceu em alguma simulação,
+     agende uma avaliação.</p>
+
+  <footer>
+    Dr. Bernardo Almeida · Oftalmologista · CRM-BA 25498 · RQE 21239<br>
+    DayHORC · Itabuna/BA<br>
+    <a href="https://www.drbernardoalmeida.com.br/guias/">Guias do paciente</a> ·
+    <a href="https://www.drbernardoalmeida.com.br/">drbernardoalmeida.com.br</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- ================= CENA (desenhada na página, sem imagens externas) ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#274b73"/><stop offset=".55" stop-color="#7d94b4"/>
+      <stop offset=".82" stop-color="#e8b478"/><stop offset="1" stop-color="#f4cf96"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b6672"/><stop offset="1" stop-color="#2e3742"/>
+    </linearGradient>
+    <linearGradient id="phoneScreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6f2f8"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fff6d8" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- ===== LONGE: rua ao entardecer ===== -->
+    <g id="farArt">
+      <rect width="800" height="500" fill="url(#sky)"/>
+      <circle cx="400" cy="252" r="46" fill="#ffd9a0" opacity=".9"/>
+      <circle cx="400" cy="252" r="80" fill="#ffd9a0" opacity=".25"/>
+
+      <!-- prédios fundo -->
+      <g fill="#33506e">
+        <rect x="238" y="92" width="72" height="190"/><rect x="492" y="78" width="84" height="204"/>
+        <rect x="318" y="130" width="52" height="152"/><rect x="432" y="118" width="54" height="164"/>
+      </g>
+      <g fill="#ffd98c" opacity=".9">
+        <rect x="252" y="112" width="12" height="16"/><rect x="278" y="112" width="12" height="16"/>
+        <rect x="252" y="146" width="12" height="16"/><rect x="278" y="180" width="12" height="16"/>
+        <rect x="508" y="100" width="13" height="17"/><rect x="536" y="100" width="13" height="17"/>
+        <rect x="508" y="136" width="13" height="17"/><rect x="536" y="172" width="13" height="17"/>
+        <rect x="508" y="208" width="13" height="17"/><rect x="446" y="140" width="11" height="15"/>
+        <rect x="332" y="152" width="11" height="15"/>
+      </g>
+
+      <!-- prédio esquerdo + loja -->
+      <rect x="0" y="70" width="205" height="262" fill="#7a4a3a"/>
+      <rect x="0" y="70" width="205" height="18" fill="#5d372b"/>
+      <g fill="#cfe3ee"><rect x="22" y="104" width="34" height="44"/><rect x="76" y="104" width="34" height="44"/><rect x="130" y="104" width="34" height="44"/></g>
+      <rect x="10" y="168" width="186" height="46" rx="6" fill="#06324e"/>
+      <text x="103" y="200" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="27" fill="#7fe3ff">ÓTICA VISÃO</text>
+      <rect x="16" y="226" width="80" height="106" fill="#bfe0ee"/>
+      <rect x="108" y="226" width="80" height="106" fill="#a8d2e6"/>
+      <circle cx="44" cy="262" r="14" fill="none" stroke="#06324e" stroke-width="4"/>
+      <circle cx="76" cy="262" r="14" fill="none" stroke="#06324e" stroke-width="4"/>
+      <path d="M58 262h4M30 258l-10-6M90 258l8-6" stroke="#06324e" stroke-width="4" fill="none"/>
+      <text x="148" y="262" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#06324e">EXAME</text>
+      <text x="148" y="284" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#06324e">DE VISTA</text>
+
+      <!-- prédio direito + café -->
+      <rect x="598" y="58" width="202" height="274" fill="#4c5f74"/>
+      <rect x="598" y="58" width="202" height="18" fill="#38485c"/>
+      <g fill="#d8e8f2"><rect x="622" y="92" width="36" height="46"/><rect x="678" y="92" width="36" height="46"/><rect x="734" y="92" width="36" height="46"/></g>
+      <rect x="608" y="158" width="182" height="46" rx="6" fill="#8c2f2f"/>
+      <text x="699" y="190" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="28" fill="#ffe9c9">CAFÉ CENTRAL</text>
+      <rect x="616" y="216" width="166" height="116" fill="#f0dfC2"/>
+      <text x="699" y="250" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="19" fill="#5b3a24">PÃO · BOLO · SUCO</text>
+      <text x="699" y="278" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="15" fill="#7a5a3c">aberto até às 19h</text>
+      <text x="699" y="304" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="13" fill="#7a5a3c">aceitamos cartão e Pix</text>
+
+      <!-- árvores -->
+      <g>
+        <rect x="216" y="252" width="10" height="66" fill="#4a3626"/>
+        <circle cx="221" cy="222" r="42" fill="#2e6b46"/><circle cx="196" cy="244" r="28" fill="#357a50"/><circle cx="248" cy="244" r="28" fill="#357a50"/>
+        <rect x="574" y="252" width="10" height="66" fill="#4a3626"/>
+        <circle cx="579" cy="222" r="42" fill="#2e6b46"/><circle cx="554" cy="244" r="28" fill="#357a50"/><circle cx="606" cy="244" r="28" fill="#357a50"/>
+      </g>
+
+      <!-- postes -->
+      <g stroke="#22303e" stroke-width="7"><path d="M222 332V150"/><path d="M578 332V150"/></g>
+      <circle cx="222" cy="135" r="42" fill="url(#lampGlow)"/><circle cx="578" cy="135" r="42" fill="url(#lampGlow)"/>
+      <circle cx="222" cy="135" r="11" fill="#fff3cf"/><circle cx="578" cy="135" r="11" fill="#fff3cf"/>
+
+      <!-- placa de rua + velocidade + semáforo -->
+      <g>
+        <rect x="252" y="196" width="8" height="120" fill="#3a4652"/>
+        <rect x="196" y="168" width="150" height="34" rx="6" fill="#14663c"/>
+        <text x="271" y="191" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="19" fill="#fff">Rua das Flores</text>
+      </g>
+      <g>
+        <rect x="540" y="238" width="7" height="92" fill="#3a4652"/>
+        <circle cx="543" cy="216" r="27" fill="#fff" stroke="#c62f2f" stroke-width="8"/>
+        <text x="543" y="227" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="26" fill="#1c2733">40</text>
+      </g>
+      <g>
+        <rect x="452" y="196" width="7" height="118" fill="#26313d"/>
+        <rect x="438" y="128" width="34" height="76" rx="9" fill="#1c2733"/>
+        <circle cx="455" cy="146" r="10" fill="#5c2a2a"/><circle cx="455" cy="166" r="10" fill="#6b5a26"/>
+        <circle cx="455" cy="186" r="10" fill="#2ee06f"/>
+      </g>
+
+      <!-- rua -->
+      <polygon points="0,332 800,332 800,500 0,500" fill="url(#road)"/>
+      <rect x="0" y="324" width="800" height="14" fill="#9aa7b1"/>
+      <g fill="#f4f7f9" opacity=".92">
+        <polygon points="258,448 318,448 300,500 226,500"/>
+        <polygon points="348,448 408,448 398,500 330,500"/>
+        <polygon points="438,448 498,448 500,500 432,500"/>
+        <polygon points="528,448 588,448 604,500 534,500"/>
+      </g>
+      <g fill="#ffd75e"><rect x="60" y="404" width="70" height="9" rx="4"/><rect x="180" y="404" width="70" height="9" rx="4"/><rect x="560" y="404" width="70" height="9" rx="4"/><rect x="680" y="404" width="70" height="9" rx="4"/></g>
+
+      <!-- carro de frente -->
+      <g>
+        <ellipse cx="400" cy="416" rx="128" ry="17" fill="#141c24" opacity=".55"/>
+        <path d="M292 392c0-34 16-52 40-58l18-34c5-10 14-15 26-15h48c12 0 21 5 26 15l18 34c24 6 40 24 40 58v14H292Z" fill="#20557e"/>
+        <path d="M356 330l14-27c3-6 8-9 15-9h30c7 0 12 3 15 9l14 27Z" fill="#bfe2f2"/>
+        <rect x="292" y="382" width="216" height="24" rx="10" fill="#173f5e"/>
+        <circle cx="332" cy="355" r="17" fill="#fff8dc"/><circle cx="468" cy="355" r="17" fill="#fff8dc"/>
+        <circle cx="332" cy="355" r="34" fill="url(#lampGlow)"/><circle cx="468" cy="355" r="34" fill="url(#lampGlow)"/>
+        <rect x="372" y="388" width="56" height="17" rx="3" fill="#f2f5f7"/>
+        <text x="400" y="401" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="13" fill="#22303e">ABC-2026</text>
+        <rect x="306" y="398" width="30" height="22" rx="6" fill="#141c24"/><rect x="464" y="398" width="30" height="22" rx="6" fill="#141c24"/>
+      </g>
+
+      <!-- pessoas atravessando / calçada -->
+      <g fill="#1d2b3a">
+        <circle cx="238" cy="352" r="12"/><path d="M226 366h24l5 52h-12l-5-36-5 36h-12Z"/>
+        <circle cx="612" cy="346" r="12"/><path d="M600 360h24l5 54h-12l-5-38-5 38h-12Z"/>
+      </g>
+      <g fill="#7a2e4d">
+        <circle cx="272" cy="364" r="10"/><path d="M262 376h20l7 40h-34Z"/><rect x="262" y="414" width="8" height="26"/><rect x="276" y="414" width="8" height="26"/>
+      </g>
+      <circle cx="238" cy="352" r="12" fill="#c98d64"/><circle cx="612" cy="346" r="12" fill="#8a5a3c"/><circle cx="272" cy="364" r="10" fill="#e0aa7e"/>
+    </g>
+
+    <!-- ===== PERTO: jornal + celular ===== -->
+    <g id="nearArt">
+      <g transform="rotate(4 110 440)">
+        <rect x="14" y="382" width="196" height="128" rx="6" fill="#f7f3e8"/>
+        <rect x="14" y="382" width="196" height="128" rx="6" fill="none" stroke="#cbbfa4" stroke-width="2"/>
+        <text x="112" y="414" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="25" fill="#22303e">JORNAL DO DIA</text>
+        <rect x="28" y="426" width="168" height="5" fill="#22303e"/>
+        <g fill="#8a94a0">
+          <rect x="28" y="442" width="168" height="7" rx="3"/><rect x="28" y="456" width="168" height="7" rx="3"/>
+          <rect x="28" y="470" width="128" height="7" rx="3"/><rect x="28" y="490" width="168" height="7" rx="3"/>
+        </g>
+      </g>
+      <g transform="rotate(-6 678 420)">
+        <rect x="606" y="322" width="146" height="196" rx="22" fill="#10161d"/>
+        <rect x="614" y="332" width="130" height="176" rx="15" fill="url(#phoneScreen)"/>
+        <rect x="614" y="332" width="130" height="34" rx="15" fill="#0a7d68"/>
+        <circle cx="634" cy="349" r="10" fill="#bfe9dd"/>
+        <text x="650" y="355" font-family="Manrope,sans-serif" font-weight="800" font-size="14" fill="#fff">Família</text>
+        <rect x="624" y="378" width="104" height="40" rx="11" fill="#e4f5d8"/>
+        <text x="634" y="396" font-family="Manrope,sans-serif" font-weight="700" font-size="14" fill="#22303e">Cheguei! Já estou</text>
+        <text x="634" y="413" font-family="Manrope,sans-serif" font-weight="700" font-size="14" fill="#22303e">aqui na esquina</text>
+        <rect x="624" y="428" width="82" height="30" rx="11" fill="#ffffff" stroke="#d5e2ea"/>
+        <text x="634" y="448" font-family="Manrope,sans-serif" font-weight="700" font-size="14" fill="#22303e">Te vejo já!</text>
+        <text x="679" y="492" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#48606f">18:42</text>
+        <ellipse cx="612" cy="486" rx="26" ry="34" fill="#c98d64"/>
+        <ellipse cx="748" cy="470" rx="20" ry="42" fill="#c98d64"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<script>
+(function(){
+  "use strict";
+  var ICONS = {
+    catarata:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor" opacity=".55"/></svg>',
+    miopia:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 12c3-4.5 6-6.5 9-6.5S18 7.5 21 12c-3 4.5-6 6.5-9 6.5S6 16.5 3 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
+    astigmatismo:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 6v12M9 6v12M14 6v12M19 6v12" opacity=".55"/><path d="M6.5 6v12M16.5 6v12"/></svg>',
+    ceratocone:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 19c2-8 4-13 7-15 3 2 5 7 7 15"/><path d="M8.5 19c1.2-5 2.2-8.5 3.5-10 1.3 1.5 2.3 5 3.5 10" opacity=".55"/></svg>',
+    glaucoma:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9" stroke-dasharray="3 4"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>',
+    presbiopia:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M10.5 17.5h3"/></svg>'
+  };
+
+  var CONDS = {
+    catarata:{
+      name:"Catarata", sub:"véu e ofuscamento",
+      tagline:"o cristalino fica opaco, como olhar por um vidro embaçado",
+      min:"Inicial", max:"Avançada",
+      presets:["Inicial","Moderada","Avançada"],
+      hint:"Repare em três coisas ao arrastar: o véu amarelado, as cores apagadas e o brilho exagerado dos faróis e postes à noite. É por isso que dirigir à noite costuma ser a primeira queixa.",
+      what:"Dentro do olho existe uma lente natural, o cristalino. Com o tempo — e também por diabetes, uso de corticoide ou trauma — ele vai ficando opaco. A luz passa a se espalhar em vez de focar, e a imagem perde nitidez e contraste, como uma foto atrás de um vidro fosco.",
+      signs:["Visão embaçada que não melhora trocando os óculos","Cores mais apagadas, com tom amarelado","Ofuscamento com faróis e luz forte","Troca frequente do grau dos óculos","Dificuldade para dirigir à noite"],
+      when:["Quando o embaçamento atrapalha dirigir, ler ou reconhecer rostos","Se um olho está bem pior que o outro","Para avaliar, com exames, se já é hora de operar — a decisão é pela sua qualidade de vida, não só pelo grau"],
+      value:function(t){ return t<.34?"Catarata inicial":t<.72?"Catarata moderada":"Catarata avançada"; }
+    },
+    miopia:{
+      name:"Miopia", sub:"longe embaçado",
+      tagline:"o longe embaça; o perto continua nítido",
+      min:"−0,50 grau", max:"−6,00 graus",
+      presets:["−1,50","−3,00","−5,00"],
+      hint:"Observe a diferença: as placas, o carro e as pessoas embaçam, mas o celular e o jornal — bem pertinho — continuam legíveis. Essa é a marca registrada da miopia.",
+      what:"Na miopia, o olho é um pouco mais longo que o ideal (ou a córnea curva demais), e a imagem de longe se forma antes da retina. Resultado: placa, quadro da escola e rosto do outro lado da rua perdem o foco — enquanto o perto segue nítido. Costuma surgir na infância e adolescência e pode progredir.",
+      signs:["Apertar os olhos para enxergar longe","Dificuldade para ver placas, TV e quadro","Dor de cabeça e cansaço visual","Em crianças: chegar perto da TV, baixo rendimento na escola"],
+      when:["Se a dificuldade de longe atrapalha escola, trabalho ou direção","Crianças e adolescentes: revisão periódica, porque o grau pode aumentar","Graus altos pedem exame de fundo de olho regular"],
+      value:function(t){ var g=0.5+5.5*t; return "≈ −"+g.toFixed(2).replace(".",",")+" graus"; }
+    },
+    astigmatismo:{
+      name:"Astigmatismo", sub:"letras duplicadas",
+      tagline:"contornos borrados e duplicados, de perto e de longe",
+      min:"Leve", max:"Alto",
+      presets:["Leve","Moderado","Alto"],
+      hint:"Preste atenção nas letras das placas: elas ganham uma “sombra” ao lado, como se estivessem duplicadas. Diferente da miopia, aqui embaça de perto e de longe.",
+      what:"No astigmatismo, a córnea tem curvaturas diferentes em cada direção — mais parecida com uma bola de futebol americano do que com uma de futebol. A luz foca em pontos diferentes e a imagem fica borrada e distorcida em todas as distâncias, muitas vezes junto com miopia ou hipermetropia.",
+      signs:["Letras com sombra ou duplicadas","Borrão de perto e de longe","Cansaço e dor de cabeça ao ler","Pior à noite, com halos nas luzes"],
+      when:["Se ler e dirigir exigem esforço, mesmo com óculos","Quando o grau muda muito de uma receita para outra","Para avaliar óculos, lentes de contato ou cirurgia refrativa"],
+      value:function(t){ return t<.34?"Astigmatismo leve":t<.72?"Astigmatismo moderado":"Astigmatismo alto"; }
+    },
+    ceratocone:{
+      name:"Ceratocone", sub:"imagens fantasmas",
+      tagline:"a córnea afina e deforma: fantasmas, distorção e halos",
+      min:"Inicial", max:"Avançado",
+      presets:["Inicial","Moderado","Avançado"],
+      hint:"Veja as imagens fantasmas multiplicadas ao redor das letras e dos faróis. E um aviso importante: coçar os olhos piora o ceratocone — quem tem alergia precisa tratar a coceira.",
+      what:"No ceratocone, a córnea vai afinando e assumindo um formato de cone. A imagem se distorce e se multiplica — a pessoa vê “fantasmas” ao redor das letras e das luzes, e os óculos deixam de corrigir bem. Costuma aparecer na adolescência e em jovens adultos, e coçar os olhos acelera a progressão.",
+      signs:["Imagens duplicadas ou triplicadas (fantasmas)","Troca frequente de grau, sem ficar bom","Halos e brilho forte à noite","Coceira nos olhos e alergia associada"],
+      when:["Jovens com grau mudando rápido devem investigar","Se os óculos já não deixam a visão boa","O diagnóstico precoce permite tratamentos que freiam a progressão, como o crosslinking"],
+      value:function(t){ return t<.34?"Ceratocone inicial":t<.72?"Ceratocone moderado":"Ceratocone avançado"; }
+    },
+    glaucoma:{
+      name:"Glaucoma", sub:"perda pelas bordas",
+      tagline:"a visão some pelas bordas, em silêncio — o centro fica até o fim",
+      min:"Inicial", max:"Avançado",
+      presets:["Inicial","Moderado","Avançado"],
+      hint:"Este é o mais traiçoeiro: repare que o centro continua nítido enquanto as bordas desaparecem. Por isso o glaucoma não dá sintoma no começo — só o exame detecta. Arraste até o fim e veja o “túnel”.",
+      what:"O glaucoma danifica o nervo óptico, geralmente associado à pressão do olho. A perda começa pela periferia do campo visual e avança devagar, sem dor e sem embaçamento no início — o cérebro “completa” o que falta e a pessoa não percebe. O dano é irreversível, mas o tratamento freia a progressão. Por isso, exame periódico é a única proteção.",
+      signs:["Na fase inicial: nenhum sintoma","Tropeçar em objetos e esbarrar em portas","Dificuldade para dirigir e enxergar de lado","Fatores de risco: idade, família com glaucoma, pressão alta, diabetes, miopia alta"],
+      when:["Exame completo periódico, mesmo enxergando bem — principalmente após os 40 anos","Se há glaucoma na família, comece o rastreio mais cedo","Dor forte com olho vermelho e náusea é urgência: pode ser crise aguda"],
+      value:function(t){ return t<.34?"Perda periférica inicial":t<.72?"Campo visual reduzido":"Visão em túnel"; }
+    },
+    presbiopia:{
+      name:"Presbiopia", sub:"vista cansada",
+      tagline:"depois dos 40, o perto embaça: é a famosa “vista cansada”",
+      min:"Leve", max:"Avançada",
+      presets:["Leve","Moderada","Avançada"],
+      hint:"Agora o contrário da miopia: a rua continua nítida, mas o celular e o jornal embaçam. É o gesto clássico de afastar o braço para conseguir ler.",
+      what:"Com o passar dos anos, o cristalino perde a elasticidade e o olho não consegue mais focar de perto. É um processo natural do envelhecimento, que costuma aparecer entre os 40 e 45 anos — mesmo em quem nunca usou óculos. O longe segue normal; o problema é ler, costurar e usar o celular.",
+      signs:["Afastar o celular ou o livro para ler","Cansaço e dor de cabeça após ler","Precisar de mais luz para enxergar de perto","Letras pequenas “dançando” no fim do dia"],
+      when:["Quando ler vira esforço diário","Para escolher a melhor correção: óculos de leitura, multifocal ou lentes","Aproveite a consulta para o exame completo — depois dos 40, o rastreio de glaucoma e catarata importa"],
+      value:function(t){ return t<.34?"Vista cansada leve":t<.72?"Vista cansada moderada":"Vista cansada avançada"; }
+    }
+  };
+  var ORDER = ["catarata","miopia","astigmatismo","ceratocone","glaucoma","presbiopia"];
+  var PRESET_VALS = [25,55,88];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var stage=$("stage"), simStack=$("simStack"), divider=$("divider"), handle=$("handle");
+  var farMain=$("farMain"), nearMain=$("nearMain");
+  var ghosts=[$("ghost1"),$("ghost2"),$("ghost3")];
+  var veil=$("veil"), haze=$("haze"), vignette=$("vignette");
+  var glares=Array.prototype.slice.call(document.querySelectorAll(".glare"));
+  var slider=$("intensity"), badge=$("valueBadge");
+  var state={ cond:"catarata", intensity:55, compare:50, compareOn:true };
+
+  /* botões de condição */
+  var condsEl=$("conds");
+  ORDER.forEach(function(key){
+    var c=CONDS[key];
+    var b=document.createElement("button");
+    b.className="cond"; b.type="button"; b.dataset.cond=key;
+    b.setAttribute("aria-pressed", key===state.cond ? "true":"false");
+    b.innerHTML=ICONS[key]+"<span>"+c.name+"</span><small>"+c.sub+"</small>";
+    b.addEventListener("click",function(){ selectCond(key); });
+    condsEl.appendChild(b);
+  });
+
+  /* presets */
+  var presetsEl=$("presets");
+  PRESET_VALS.forEach(function(v,i){
+    var b=document.createElement("button");
+    b.className="preset"; b.type="button"; b.dataset.val=v;
+    b.addEventListener("click",function(){ setIntensity(v); });
+    presetsEl.appendChild(b);
+  });
+
+  function selectCond(key){
+    state.cond=key;
+    Array.prototype.forEach.call(condsEl.children,function(b){
+      b.setAttribute("aria-pressed", b.dataset.cond===key ? "true":"false");
+    });
+    var c=CONDS[key];
+    $("condTitle").textContent=c.name;
+    $("condTagline").textContent="— "+c.tagline;
+    $("tagSim").textContent=c.name;
+    $("sliderMin").textContent=c.min;
+    $("sliderMax").textContent=c.max;
+    $("stageHint").textContent=c.hint;
+    $("infoWhatTitle").textContent="O que é: "+c.name.toLowerCase();
+    $("infoWhat").textContent=c.what;
+    fillList($("infoSigns"), c.signs);
+    fillList($("infoWhen"), c.when);
+    Array.prototype.forEach.call(presetsEl.children,function(b,i){ b.textContent=c.presets[i]; });
+    apply();
+  }
+  function fillList(el, items){
+    el.innerHTML="";
+    items.forEach(function(txt){ var li=document.createElement("li"); li.textContent=txt; el.appendChild(li); });
+  }
+
+  function setIntensity(v){
+    state.intensity=Math.max(0,Math.min(100,v));
+    slider.value=state.intensity;
+    apply();
+  }
+  slider.addEventListener("input",function(){ state.intensity=+slider.value; apply(); });
+
+  /* comparador */
+  function setCompare(pct){
+    state.compare=Math.max(0,Math.min(100,pct));
+    simStack.style.clipPath="inset(0 0 0 "+state.compare+"%)";
+    divider.style.left=state.compare+"%";
+    handle.setAttribute("aria-valuenow", Math.round(state.compare));
+    handle.setAttribute("aria-valuetext",
+      state.compare<=2 ? "Simulação na tela inteira" :
+      state.compare>=98 ? "Visão normal na tela inteira" :
+      Math.round(state.compare)+"% visão normal, "+Math.round(100-state.compare)+"% simulada");
+    $("tagNormal").style.opacity = state.compare>14 ? "1":"0";
+    $("tagSim").style.opacity = state.compare<86 ? "1":"0";
+  }
+  function setCompareOn(on){
+    state.compareOn=on;
+    $("btnCompare").setAttribute("aria-pressed", on?"true":"false");
+    $("btnFull").setAttribute("aria-pressed", on?"false":"true");
+    divider.style.display = on ? "block":"none";
+    setCompare(on ? 50 : 0);
+  }
+  $("btnCompare").addEventListener("click",function(){ setCompareOn(true); });
+  $("btnFull").addEventListener("click",function(){ setCompareOn(false); });
+
+  var dragging=false;
+  function moveDivider(clientX){
+    var r=stage.getBoundingClientRect();
+    setCompare((clientX-r.left)/r.width*100);
+  }
+  handle.addEventListener("pointerdown",function(e){
+    dragging=true; handle.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  handle.addEventListener("pointermove",function(e){ if(dragging) moveDivider(e.clientX); });
+  handle.addEventListener("pointerup",function(){ dragging=false; });
+  handle.addEventListener("pointercancel",function(){ dragging=false; });
+  handle.addEventListener("keydown",function(e){
+    if(e.key==="ArrowLeft"){ setCompare(state.compare-4); e.preventDefault(); }
+    if(e.key==="ArrowRight"){ setCompare(state.compare+4); e.preventDefault(); }
+  });
+  stage.addEventListener("pointerdown",function(e){
+    if(!state.compareOn || e.target===handle) return;
+    moveDivider(e.clientX);
+  });
+
+  /* ---------- simulação ---------- */
+  function reset(){
+    farMain.style.filter="none"; nearMain.style.filter="none";
+    farMain.style.transform="none"; nearMain.style.transform="none";
+    ghosts.forEach(function(g){ g.style.opacity="0"; g.style.filter="none"; g.style.transform="none"; });
+    veil.style.opacity="0"; haze.style.opacity="0"; vignette.style.opacity="0";
+    glares.forEach(function(g){ g.style.opacity="0"; });
+  }
+  function setGlare(t, scale){
+    glares.forEach(function(g){
+      g.style.opacity=String(Math.min(1,t));
+      g.style.transform="translate(-50%,-50%) scale("+(scale|| (0.55+t*1.15))+")";
+    });
+  }
+  function apply(){
+    var t=state.intensity/100;
+    slider.style.setProperty("--fill", state.intensity+"%");
+    badge.textContent=CONDS[state.cond].value(t);
+    Array.prototype.forEach.call(presetsEl.children,function(b){
+      b.setAttribute("aria-pressed", Math.abs(+b.dataset.val-state.intensity)<8 ? "true":"false");
+    });
+    reset();
+    var blurAll=function(px, extra){
+      var f="blur("+px.toFixed(2)+"px)"+(extra||"");
+      farMain.style.filter=f; nearMain.style.filter=f;
+    };
+    switch(state.cond){
+      case "catarata":
+        blurAll(t*6.5, " contrast("+(1-0.38*t).toFixed(3)+") saturate("+(1-0.45*t).toFixed(3)+") brightness("+(1+0.06*t).toFixed(3)+") sepia("+(0.35*t).toFixed(3)+")");
+        veil.style.opacity=String(0.62*t);
+        haze.style.opacity=String(0.75*t);
+        setGlare(t*1.05);
+        break;
+      case "miopia":
+        farMain.style.filter="blur("+(t*10).toFixed(2)+"px) contrast("+(1-0.12*t).toFixed(3)+")";
+        nearMain.style.filter="none";
+        setGlare(t*0.35, 0.5+t*0.6);
+        break;
+      case "astigmatismo": {
+        blurAll(0.6+t*2.2, " contrast("+(1-0.15*t).toFixed(3)+")");
+        var off=3+t*13;
+        ghosts[0].style.opacity=String(0.5*t);
+        ghosts[0].style.transform="translateX("+off.toFixed(1)+"px)";
+        ghosts[0].style.filter="blur("+(1+t*2).toFixed(2)+"px)";
+        ghosts[1].style.opacity=String(0.42*t);
+        ghosts[1].style.transform="translateX("+(-off).toFixed(1)+"px)";
+        ghosts[1].style.filter="blur("+(1+t*2).toFixed(2)+"px)";
+        ghosts[2].style.opacity=String(0.3*t);
+        ghosts[2].style.transform="translate("+(off*0.55).toFixed(1)+"px,"+(2+t*4).toFixed(1)+"px)";
+        ghosts[2].style.filter="blur("+(1.4+t*2.4).toFixed(2)+"px)";
+        setGlare(t*0.55, 0.5+t*0.8);
+        break;
+      }
+      case "ceratocone": {
+        blurAll(0.5+t*2.6, " contrast("+(1-0.18*t).toFixed(3)+")");
+        var d=4+t*15;
+        var pos=[[d,-d*0.45],[-d*0.8,d*0.55],[d*0.35,d*0.9]];
+        var ops=[0.55,0.45,0.36];
+        ghosts.forEach(function(g,i){
+          g.style.opacity=String(ops[i]*t);
+          g.style.transform="translate("+pos[i][0].toFixed(1)+"px,"+pos[i][1].toFixed(1)+"px) rotate("+((i-1)*0.35*t).toFixed(2)+"deg)";
+          g.style.filter="blur("+(1.2+t*2.2).toFixed(2)+"px)";
+        });
+        setGlare(t*1.1, 0.6+t*1.3);
+        break;
+      }
+      case "glaucoma": {
+        var clear=Math.max(6, 78-68*t);          /* raio transparente % */
+        var edge=Math.min(100, clear+16+10*t);   /* fim da transição */
+        vignette.style.opacity="1";
+        vignette.style.background=
+          "radial-gradient(ellipse 92% 88% at 50% 46%, transparent "+clear.toFixed(1)+"%, rgba(2,6,10,.88) "+edge.toFixed(1)+"%, #01040a 100%),"+
+          "radial-gradient(circle at 8% 12%, rgba(2,6,10,"+(0.85*t).toFixed(2)+") 0%, transparent "+(18+34*t).toFixed(1)+"%),"+
+          "radial-gradient(circle at 94% 88%, rgba(2,6,10,"+(0.85*t).toFixed(2)+") 0%, transparent "+(18+34*t).toFixed(1)+"%),"+
+          "radial-gradient(circle at 88% 8%, rgba(2,6,10,"+(0.7*t).toFixed(2)+") 0%, transparent "+(14+28*t).toFixed(1)+"%),"+
+          "radial-gradient(circle at 6% 92%, rgba(2,6,10,"+(0.7*t).toFixed(2)+") 0%, transparent "+(14+28*t).toFixed(1)+"%)";
+        if(t>0.82) blurAll((t-0.82)*7);
+        break;
+      }
+      case "presbiopia":
+        farMain.style.filter="none";
+        nearMain.style.filter="blur("+(t*8.5).toFixed(2)+"px) contrast("+(1-0.15*t).toFixed(3)+")";
+        break;
+    }
+  }
+
+  /* compartilhar */
+  var toast=$("toast"), toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg; toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ toast.classList.remove("show"); }, 3200);
+  }
+  $("btnShare").addEventListener("click",function(){
+    var text="Como você enxerga? Veja como é a visão de quem tem catarata, miopia, astigmatismo, ceratocone, glaucoma e vista cansada — simulador do Dr. Bernardo Almeida (oftalmologista, Itabuna/BA): www.drbernardoalmeida.com.br/simuladores/";
+    if(navigator.share){
+      navigator.share({title:"Simuladores Visuais — Como Você Enxerga?", text:text}).catch(function(){});
+    }else{
+      window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
+      showToast("Abrindo o WhatsApp para você enviar à família");
+    }
+  });
+
+  selectCond("catarata");
+  setCompareOn(true);
+  apply();
+})();
+</script>
+</body>
+</html>
